@@ -1,23 +1,25 @@
 # LeanDarkMatterDerivation
 
-**Paper 45 v40.5 / FlatV37 · December 16, 2026 · Stage 1 partially proved**
+**Paper 45 v40.5 / FlatV37 · December 17, 2026 · Later field-level departure proved**
 
-Can ordinary moving matter leave a depression in χ after it has gone, large enough for a substrate observer to infer an extended excess of gravitating matter?
+Can a passing concentration of matter leave a depression in χ that an observer could mistake for an extended excess of gravitating matter?
 
 ## What Lean establishes
 
-An initially undented lattice can develop a dent as a conserved Ψ phase charge crosses a face. The dent continues to deepen for another update. In one prepared launch the starting site has zero Ψ on both subsequent layers. **The surrounding load is the problem.** The bonds connected to that site then account for more energy there than the whole local reading before the site cleared.
+A finite, prepared Ψ current can leave a patch with a χ dent while the local Ψ indicator and both types of incident bond energy are small relative to the dent. The proof covers two later readings on a 5-by-5 patch. It allows progressively weaker launches as the requested separation increases.
 
-[Combined result](LeanDarkMatterDerivation.lean) · [Proof stages](STAGES.md) · [Action, pins and populated reference](FOUNDATIONS.md)
+**Bond energy and bond force give different answers.** After accounting for the accumulated forces from the bonds, the local terms explain 3–4% of the inward χ projection on layer 4 and 0.8–0.9% on layer 5. The signed remainder is positive. The full dent depends heavily on the interactions.
+
+[Later proof and precise limits](LATER_DEPARTURE.md) · [Final field theorem](LeanDarkMatterDerivation/Origin.lean) · [Proof stages](STAGES.md) · [Action and dependencies](FOUNDATIONS.md)
 
 | Required result | Status |
 |---|---|
-| 1. A matter concentration dents χ and leaves | Dent creation, phase transport and single-site Ψ clearance proved. Independent clearance of a region still open. |
-| 2. An extended dent survives departure | Exact accumulation formula and a two-reading local field contrast proved. No extended, quiet measurement window yet. |
-| 3. An internal observer infers a spatially extended excess | Open. The ordinary-source gravity calibration has a different background. |
-| One history satisfying all three | Open. No halo or physical dark-matter result claimed. |
+| 1. Dent creation and departure | Proved for a field phase current and relative clearance. The earlier small pulse still fails immediate quiet departure. Identification with physical moving matter remains open. |
+| 2. Extended persistence | Two readings on a finite patch. No long-lived three-dimensional halo or established measurement window. |
+| 3. An internal observer infers excess mass | Open. A full ordinary-source comparison including the displaced field is required. |
+| One history satisfying all three physical claims | Open. |
 
-## Reading the proof
+## Earlier proofs and controls
 
 1. [Base](LeanDarkMatterDerivation/Base.lean) proves the reduced formulas solve the infinite-lattice action against **all** complex variations. [Flow](LeanDarkMatterDerivation/Flow.lean) derives the local phase balance including time-dependent χ.
 2. [Launch](LeanDarkMatterDerivation/Launch.lean), [Passage](LeanDarkMatterDerivation/Passage.lean) and [Witness](LeanDarkMatterDerivation/Witness.lean) give two compact initial preparations and their freely evolving histories. The bare pulse and the shaped pulse have the same charge transfer.

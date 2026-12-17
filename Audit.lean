@@ -16,13 +16,24 @@ run_cmd do
   let expected : List String := ["LeanDarkMatterDerivation",
     "LeanDarkMatterDerivation.Base",
     "LeanDarkMatterDerivation.Bath",
+    "LeanDarkMatterDerivation.Budget",
     "LeanDarkMatterDerivation.Clearance",
+    "LeanDarkMatterDerivation.Coefficients",
+    "LeanDarkMatterDerivation.Departure",
     "LeanDarkMatterDerivation.Energy",
     "LeanDarkMatterDerivation.Flow",
+    "LeanDarkMatterDerivation.Jet",
     "LeanDarkMatterDerivation.Launch",
+    "LeanDarkMatterDerivation.Ledger",
     "LeanDarkMatterDerivation.Memory",
+    "LeanDarkMatterDerivation.Origin",
     "LeanDarkMatterDerivation.Passage",
+    "LeanDarkMatterDerivation.Planes",
     "LeanDarkMatterDerivation.Return",
+    "LeanDarkMatterDerivation.Scale",
+    "LeanDarkMatterDerivation.Share",
+    "LeanDarkMatterDerivation.Signs",
+    "LeanDarkMatterDerivation.Transport",
     "LeanDarkMatterDerivation.Wake",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
@@ -56,3 +67,9 @@ run_cmd do
 #print axioms Dent.accumulated
 #print axioms Dent.bare_rebound
 #print axioms Dent.no_quiet_exit
+#print axioms Dent.Late.commute
+#print axioms Dent.Late.weak_step
+#print axioms Dent.Late.projected
+#print axioms Dent.Late.simultaneous
+#print axioms Dent.Late.later_departure
+#print axioms Dent.Late.memory_after_departure
