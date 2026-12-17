@@ -1,14 +1,16 @@
 # LeanDarkMatterDerivation
 
-**Paper 45 v40.5 / FlatV37 · December 17, 2026 · Three-dimensional field result**
+**Paper 45 v40.5 / FlatV37 · December 17, 2026 · Two spatial preparations compared**
 
 Can a passing concentration of matter leave a depression in χ that an observer could mistake for an extended excess of gravitating matter?
 
 ## What Lean establishes
 
-On one freely evolving history, a prepared Ψ current leaves a measurable χ difference at all 27 sites of a three-dimensional patch. The dent deepens across three consecutive readings even as the local Ψ load and incident bond energy can be made small relative to the dent. The proof uses an initially uniform χ and a compact, three-axis Ψ preparation.
+**A disturbance launched at just one site sends a front outward and leaves the deepest χ dent at the center.** On layers 3 and 4 the center is more than 60 times as deep as any other positive dent. Over 98% of the initial phase charge is still at the center. The two-layer Ψ load exceeds twice the deficit at both readings in native units. This preparation fails the clearance test.
 
-**The dent is deepest on the outside.** For any ordinary comparison whose deficit is at least as large inside as outside, the inferred central excess has the wrong sign. The response of the actual displaced source still needs to be established.
+For any fixed finite observation window, the point launch has a bound on the ratio of the central deficit to the remaining load for sufficiently weak amplitudes. The bound may change with the window. [Single-site launch and proof](POINT_LAUNCH.md) · [Combined result](LeanDarkMatterDerivation/PointResult.lean) · [Finite-horizon theorem](LeanDarkMatterDerivation/Tail.lean)
+
+The earlier three-axis preparation gives relative clearance on a 27-site region but a deeper outer dent. The two results cannot supply the required central contrast and clearance on the same history.
 
 [Stage 2 analysis and bounds](STAGE2_SIGNAL.md) · [Combined theorem](LeanDarkMatterDerivation/Signal.lean) · [Stage 1](LATER_DEPARTURE.md) · [Proof stages](STAGES.md) · [Action and dependencies](FOUNDATIONS.md)
 

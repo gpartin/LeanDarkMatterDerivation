@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Greg D. Partin. Released under the MIT license. -/
-import LeanDarkMatterDerivation.Signal
+import LeanDarkMatterDerivation.Tail
 
 noncomputable section
 namespace Dent

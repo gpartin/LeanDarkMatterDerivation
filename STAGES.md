@@ -72,6 +72,10 @@ Theorem `Dent.Late.memory_after_departure` compares one freely evolved history a
 
 **2.3 · Partial · Establish usable persistence.** Theorems `phase_window` and `temporal` give two distinct phase marks after the reference reading and a growing deficit at every sampled site. Clearance uses both Ψ layers and both directions of the incident bonds. A remote disturbance could still be crossing the region. Bound the prompt response from the exterior loading over a measurement interval, or construct a localized outgoing preparation that passes the same tests after its front has passed. Show how an internal observer can collect and synchronize the readings in that interval. The existing reference assumes access to simultaneous records.
 
+**2.4 · Localized launch tested · Central contrast passes, clearance fails.** The [single-site launch](POINT_LAUNCH.md) starts with Ψ at O only and uniform χ on both layers. Theorems `cone` and `edge_front` prove motion of the leading edge for all distances. Theorem `point_launch` proves outward current, positive phase charge at the first and second shells and a strict central maximum at layers 3 and 4 for sufficiently weak launches. At both readings over 98% of the original phase charge remains at O. Theorem `finite_horizon` shows that decreasing amplitude alone cannot separate the load arbitrarily far from the dent in any fixed finite window. The bound may deteriorate with time.
+
+**Remaining test for 2.3.** Construct a localized finite-width outgoing packet. Check the two-layer load, surrounding bond energies and accumulated forces together with the spatial sign on that one history. The leading front leaving the patch is insufficient.
+
 **Stage boundary.** [Signal](LeanDarkMatterDerivation/Signal.lean) establishes finite field persistence. It does not establish outward spreading from an isolated body or an internally measured halo. Theorem `wrong_sign` rules out a positive excess for the Stage 2 samples under a nonincreasing ordinary comparison and a positive calibration. Stage 3 must independently derive the comparison for the displaced excitation.
 
 ## 3. An observer infers an extended excess

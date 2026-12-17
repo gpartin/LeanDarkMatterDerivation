@@ -47,6 +47,15 @@ run_cmd do
     "LeanDarkMatterDerivation.Transport",
     "LeanDarkMatterDerivation.Volume",
     "LeanDarkMatterDerivation.Wake",
+    "LeanDarkMatterDerivation.Front",
+    "LeanDarkMatterDerivation.Kernel",
+    "LeanDarkMatterDerivation.Impulse",
+    "LeanDarkMatterDerivation.Contrast",
+    "LeanDarkMatterDerivation.Tag",
+    "LeanDarkMatterDerivation.Residue",
+    "LeanDarkMatterDerivation.PointResult",
+    "LeanDarkMatterDerivation.Parity",
+    "LeanDarkMatterDerivation.Tail",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -96,3 +105,12 @@ run_cmd do
 #print axioms Dent.Spatial.extended_dent_after_passage
 #print axioms Dent.Spatial.unmarked_control
 #print axioms Dent.Spatial.wrong_sign
+#print axioms Dent.Point.cone
+#print axioms Dent.Point.edge_front
+#print axioms Dent.Point.central4
+#print axioms Dent.Point.center4
+#print axioms Dent.Point.load_floor
+#print axioms Dent.Point.point_launch
+#print axioms Dent.Point.outward_loaded_peak
+#print axioms Dent.Point.no_tag_node
+#print axioms Dent.Point.finite_horizon
