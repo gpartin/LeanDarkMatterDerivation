@@ -71,6 +71,16 @@ run_cmd do
     "LeanDarkMatterDerivation.Margin",
     "LeanDarkMatterDerivation.VersionOne",
     "LeanDarkMatterDerivation.Intensity",
+    "LeanDarkMatterDerivation.Boundary",
+    "LeanDarkMatterDerivation.Shell",
+    "LeanDarkMatterDerivation.Frontier",
+    "LeanDarkMatterDerivation.Enclosure",
+    "LeanDarkMatterDerivation.Budget2",
+    "LeanDarkMatterDerivation.Collective",
+    "LeanDarkMatterDerivation.SharedCut",
+    "LeanDarkMatterDerivation.PatchMeter",
+    "LeanDarkMatterDerivation.PatchRates",
+    "LeanDarkMatterDerivation.PatchTest",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -159,3 +169,16 @@ run_cmd do
 #print axioms Dent.Inference.scalar_history
 #print axioms Dent.Inference.scalar_estimate
 #print axioms Dent.Inference.scalar_witness
+#print axioms Dent.Inference.Region.boundary
+#print axioms Dent.Inference.Region.flat_cut
+#print axioms Dent.Inference.Region.spread
+#print axioms Dent.Inference.Region.drive
+#print axioms Dent.Inference.Region.sustained
+#print axioms Dent.Inference.Region.no_flow
+#print axioms Dent.Inference.Region.many_sites
+#print axioms Dent.Inference.Region.kick3
+#print axioms Dent.Inference.Region.tally
+#print axioms Dent.Inference.Region.margins
+#print axioms Dent.Inference.Region.reported
+#print axioms Dent.Inference.Region.patch_excess
+#print axioms Dent.Inference.Region.frozen_moment
