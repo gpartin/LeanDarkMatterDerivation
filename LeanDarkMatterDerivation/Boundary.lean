@@ -19,12 +19,11 @@ def flux (d : Deficit) (e : Bond) :=
 def back (e : Bond) : Bond := (nb e.1 e.2, c19Reverse e.2)
 
 theorem twice (e : Bond) : back (back e) = e := by
-  have k : ∀ j, c19Reverse (c19Reverse j) = j := by decide
+  have k : ∀ j, c19Reverse (c19Reverse j) = j := LeanDirac.c19_reverse_involutive
   simp [back, nb, infiniteGeometry.neighbor_reverse,k]
 
 theorem opp (d : Deficit) (e : Bond) : flux d (back e) = -flux d e := by
-  have k : ∀ j, c19Weight (c19Reverse j) = c19Weight j := by
-    intro j; fin_cases j <;> rfl
+  have k : ∀ j, c19Weight (c19Reverse j) = c19Weight j := LeanDirac.c19_reverse_weight
   simp only [flux,back,nb,infiniteGeometry.neighbor_reverse,k]
   ring
 

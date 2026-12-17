@@ -16,12 +16,12 @@ def Stable (s : ℝ) : Prop :=
     dist x (input (path 5 s) O) < δ → dist y (input (path (-5) s) O) < δ →
     2*excess 5 s < report x ∧ report y < excess (-5) s
 
-theorem both_noise (s : ℝ) (hs : 0 < s) :
+theorem both_noise (s : ℝ) (hs : 0 ≤ s) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ x y : Samples,
     dist x (input (path 5 s) O) < δ → dist y (input (path (-5) s) O) < δ →
-    |report x - apparent s| < 600*s ∧ |report y - apparent s| < 600*s := by
-  obtain ⟨i,hi,pi⟩ := reliable 5 s hs
-  obtain ⟨j,hj,pj⟩ := reliable (-5) s hs
+    |report x - apparent s| < ε ∧ |report y - apparent s| < ε := by
+  obtain ⟨i,hi,pi⟩ := reliable 5 s hs hε
+  obtain ⟨j,hj,pj⟩ := reliable (-5) s hs hε
   refine ⟨min i j,lt_min hi hj,fun x y dx dy => ⟨pi x (dx.trans_le (min_le_left _ _)),?_⟩⟩
   have g := pj y (dy.trans_le (min_le_right _ _))
   rw [same_clocks] at g
@@ -31,15 +31,13 @@ attribute [local irreducible] path actual observed decode input report sensor
 
 theorem stable_window :
     ∀ᶠ s in 𝓝[>] (0:ℝ), Stable s := by
-  obtain ⟨a,b,c,d,e,f⟩ := rates
-  filter_upwards [bounds (dDecode 5) a b,bounds (dMeter 5) c d,
-    bounds (dMeter (-5)) e f,self_mem_nhdsWithin] with s k u v hs
+  filter_upwards [comparison,self_mem_nhdsWithin] with s cmp hs
   change 0 < s at hs
-  rw [quiet,sub_zero] at k
-  obtain ⟨δ,hδ,e⟩ := both_noise s hs
+  have margin := lt_min (sub_pos.mpr cmp.2.1) (sub_pos.mpr cmp.2.2)
+  obtain ⟨δ,hδ,e⟩ := both_noise s hs.le margin
   refine ⟨δ,hδ,fun x y dx dy => ?_⟩
   obtain ⟨a,b⟩ := e x y dx dy
-  exact error_budget (f := excess 5 s) (g := excess (-5) s) (k := apparent s) hs u.2 v.1 k.1 k.2 a b
+  exact error_budget a b
 
 /-- Every observable below uses ratios of the local material wave. Clock
 values are reconstructed from a marked four-sample window. -/

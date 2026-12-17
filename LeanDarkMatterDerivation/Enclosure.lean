@@ -38,10 +38,11 @@ theorem positive3 (q) : ∀ᶠ s in 𝓝[>] (0:ℝ),
 
 def fromWave (y : ℕ → Slice) (i : Dent.Site) := 1-localClock y 2 i / localClock y 0 i
 
-theorem read3 (q s) (m : MaterialReadout s) (sign : q = 5 ∨ q = -5) :
+theorem read3 (q s : ℝ) (hs : 0 ≤ s) (live : ∀ i, (path q s 3).p i ≠ 0) :
     fromWave (path q s) = load3 q s := by
   funext i
-  rw [fromWave,scalar_history q s m sign,scalar_history q s m sign,baseline]; rfl
+  rw [fromWave,scalar_history q s i 2 (live i),scalar_history q s i 0 (material q s hs i),baseline]
+  rfl
 
 def extended (A : Patch) := A ∪ A.biUnion (fun i => Finset.univ.image (nb i))
 
@@ -63,7 +64,11 @@ theorem spread :
         enclosed (extended ball) (fromWave (path q s)) = 0 := by
   filter_upwards [material_window,positive3 5,positive3 (-5),self_mem_nhdsWithin] with s m a b p
   refine ⟨p,m,fun q sign => ?_⟩
-  rw [read3 q s m sign]
+  have live (i : Dent.Site) : (path q s 3).p i ≠ 0 := by
+    intro e
+    have k : 0 < charge (path q s 2) (path q s 3) i := m.turns q sign i 2
+    simp [charge,e] at k
+  rw [read3 q s (le_of_lt (show 0 < s from p)) live]
   have k : 261*s < enclosed ball (load3 q s) ∧ enclosed ball (load3 q s) < 262*s := by
     rcases sign with rfl|rfl
     · exact a

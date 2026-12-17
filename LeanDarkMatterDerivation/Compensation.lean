@@ -12,7 +12,7 @@ in its neighbors has the opposite sign, with the reverse C19 weights. -/
 theorem rim (q s : ℝ) (d : C19Neighbor) :
     decode (observed q s) (nb O d) =
       -(c19Weight d/24)*decode (observed q s) O := by
-  have rev : c19Weight (c19Reverse d) = c19Weight d := by fin_cases d <;> rfl
+  have rev : c19Weight (c19Reverse d) = c19Weight d := LeanDirac.c19_reverse_weight d
   have back : nb (nb O d) (c19Reverse d) = O := infiniteGeometry.neighbor_reverse O d
   have z (k : C19Neighbor) (hk : k ≠ c19Reverse d) :
       observed q s (nb (nb O d) k) = 0 :=

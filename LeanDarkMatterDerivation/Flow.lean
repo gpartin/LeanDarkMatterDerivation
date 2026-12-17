@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Greg D. Partin. Released under the MIT license. -/
 import LeanDarkMatterDerivation.Base
+import C19Core.Geometry
 
 noncomputable section
 namespace Dent
@@ -13,7 +14,7 @@ def outflux (h : ℝ) (s : Slice) (i : Site) (d : C19Neighbor) : ℝ :=
 
 theorem reverse_flux (h : ℝ) (s : Slice) (i : Site) (d : C19Neighbor) :
     outflux h s (nb i d) (c19Reverse d) = -outflux h s i d := by
-  have e : c19Weight (c19Reverse d) = c19Weight d := by fin_cases d <;> rfl
+  have e : c19Weight (c19Reverse d) = c19Weight d := LeanDirac.c19_reverse_weight d
   unfold outflux nb
   rw [infiniteGeometry.neighbor_reverse, e]
   simp [Complex.mul_im]

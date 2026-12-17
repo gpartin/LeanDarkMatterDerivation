@@ -86,7 +86,7 @@ clock(b) = sqrt(2 − Re(a/b) − Re(c/b) − h² B)
          = h ‖χ(b)‖ = ‖χ(b)‖/19
 ```
 
-The last equality uses the prepared timestep h = 1/19. The theorem `scalar_read` requires no reference population or absolute phase. The squared increments carry information that intensity alone would discard. Apply it to layers 0–2 and 1–3. The observer can report on layer 3, after the final increment is available. The measured clock values refer to layers 1 and 2. Their ratio is dimensionless.
+The last equality uses the prepared timestep h = 1/19. The theorem `scalar_read` requires no reference population or absolute phase. In the prepared family, `scalar_estimate` agrees with the ratio report for every real phase parameter q and every s ≥ 0. The opposite error signs still require the two selected preparations and sufficiently small positive s. The squared increments carry information that intensity alone would discard. Apply it to layers 0–2 and 1–3. The observer can report on layer 3, after the final increment is available. The measured clock values refer to layers 1 and 2. Their ratio is dimensionless.
 
 At the loaded site, the layer-1 reference equals every layer-2 neighbor clock. Thus the estimate there is 48 D times one minus the ratio of the second reading to the first. The factor comes from 12 D times the normalized weight sum 24/6. A site can identify the event by a fall in Ψ intensity from layer 1 to 2 within this window. The general spatial inverse still needs neighbor data.
 

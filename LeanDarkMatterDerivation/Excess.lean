@@ -19,21 +19,25 @@ theorem bounds {g : ℝ → ℝ} {m l u : ℝ} (d : HasDerivAt g m 0) (lo : l < 
 def apparent (s : ℝ) := decode (observed 5 s) O
 def excess (q s : ℝ) := actual q s - actual q 0
 
-theorem order {s x y z : ℝ} (hs : 0 < s)
+theorem order {s x y z : ℝ}
     (hx : 4900*s < x ∧ x < 5000*s) (hy : 1900*s < y ∧ y < 2100*s)
-    (hz : 29000*s < z ∧ z < 31000*s) :
+    (hz : 29000*s < z) :
     0 < y ∧ 2*y < x ∧ x < z := by
   refine ⟨?_,?_,?_⟩ <;> linarith
 
-set_option maxHeartbeats 900000 in
+section
+attribute [local irreducible] actual decode observed path
+
 theorem comparison : ∀ᶠ s in 𝓝[>] (0:ℝ),
     0 < excess 5 s ∧ 2*excess 5 s < apparent s ∧ apparent s < excess (-5) s := by
   obtain ⟨a,b,c,d,e,f⟩ := rates
   filter_upwards [bounds (dDecode 5) a b,bounds (dMeter 5) c d,
-    bounds (dMeter (-5)) e f,self_mem_nhdsWithin] with s x y z hs
-  change 0 < s at hs
+    bounds (dMeter (-5)) e f] with s x y z
   rw [quiet,sub_zero] at x
-  exact order hs x y z
+  unfold excess apparent
+  exact order (s := s) x y z.1
+
+end
 
 theorem local_reference (q s i) (e : i ≠ O) :
     V37CycleClockLoad.clock (state (path q s 2)) i = χref/19 := by

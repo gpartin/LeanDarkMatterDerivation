@@ -22,7 +22,7 @@ theorem unhit (q s i) (hi : i ≠ O) : (after q s).c i = r*z := by
 theorem inlap (q s) (d : C19Neighbor) :
     lap (after q s).c (nb O d) = (c19Weight d:ℂ) * (r*shift q s) := by
   let i := nb O d
-  have rev : c19Weight (c19Reverse d) = c19Weight d := by fin_cases d <;> rfl
+  have rev : c19Weight (c19Reverse d) = c19Weight d := LeanDirac.c19_reverse_weight d
   have back : nb i (c19Reverse d) = O := infiniteGeometry.neighbor_reverse O d
   have zz (k) (hk : k ≠ c19Reverse d) : nb i k ≠ O :=
     fun e => hk (Point.nb_unique _ (e.trans back.symm))

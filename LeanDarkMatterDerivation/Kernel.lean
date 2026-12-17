@@ -55,7 +55,7 @@ theorem y_at (i : Site) (d : C19Neighbor) (h : nb i d = O) :
 
 theorem y_origin : Y O = 0 := by simp [Y,N,X,face0]
 theorem y_near (d : C19Neighbor) : Y (nb O d) = 2/361*c19Weight d := by
-  have k : c19Weight (c19Reverse d) = c19Weight d := by fin_cases d <;> rfl
+  have k : c19Weight (c19Reverse d) = c19Weight d := LeanDirac.c19_reverse_weight d
   rw [y_at _ (c19Reverse d) (by unfold nb; rw [infiniteGeometry.neighbor_reverse]),k]
 
 theorem y_cases (i) : Y i = 0 ∨ (2/361 ≤ Y i ∧ Y i ≤ 4/361) := by
