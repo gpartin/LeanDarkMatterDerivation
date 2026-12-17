@@ -4,7 +4,7 @@
 
 ## Fixed starting point
 
-Use Paper 45 v40.5, the FlatV37 / V3.7 directed area-plus-spring action. Work in lattice units. At each site Ψ and χ are both complex three-vectors. The two native fields and their preceding layer determine the next layer. The formulas below record the conventions for review. The pinned Core definitions are the intended Lean inputs.
+Use Paper 45 v40.5, the FlatV37 / V3.7 directed area-plus-spring action. Work in lattice units. At each site Ψ and χ are both complex three-vectors. The two native fields and their preceding layer determine the next layer. The formulas below record the conventions for review. The Lean development imports the pinned Core definitions.
 
 ```text
 χ₀ = 19, B = 1, κ = 19
@@ -35,7 +35,7 @@ Use Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` with the 
 | Pinned source | What is available | Limit on reuse |
 | --- | --- | --- |
 | [C19Core](https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481) | `LeanDirac.substrate_action_variation`, `LeanEinstein.Stage1.equations_of_motion`, `LeanGauge.advance_reverse` and `advance_unique` | The finite update is reversible. Spatial spreading can still reduce a local dent. |
-| [Core incident variation](https://github.com/gpartin/C19Core/blob/256162ba4119650411258c4776638458ad21a481/C19Core/Extensions/Incident.lean) | `LeanEinstein.Stage1.incident_is_native` and the infinite-lattice predicate `FreelyEvolves` | Show the witness satisfies this predicate. A finite update lemma alone does not supply an infinite history. |
+| [Core incident variation](https://github.com/gpartin/C19Core/blob/256162ba4119650411258c4776638458ad21a481/C19Core/Extensions/Incident.lean) | `LeanEinstein.Stage1.incident_is_native` and the infinite-lattice predicate `FreelyEvolves` | The local theorem `free` supplies this predicate for every initial pair in the transverse sector. |
 | [Gravity reference family](https://github.com/gpartin/LeanGravityDerivation/blob/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d/LeanGravityDerivation/Stage2/PopulatedFamily.lean) | `body_histories`, `measured_body`, independent energy and clock variations | The rotating family has a fixed radial profile. Its Ψ population maintains the profile. It is a control, not evidence of a wake after departure. |
 | [Gravity source audit](https://github.com/gpartin/LeanGravityDerivation/blob/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d/LeanGravityDerivation/Stage2/SourceAudit.lean) | `energy_allocation`, `clock_from_measured_energy` | The Green response concerns a derivative at zero on a bounded decaying family with compact support of the measured energy variation. It is not a general instantaneous inverse for moving matter. |
 | [Gravity solid ball](https://github.com/gpartin/LeanGravityDerivation/blob/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d/LeanGravityDerivation/Stage2/SolidBallClock.lean) | `massive_ball_clock` connects the measured first-order energy, clock and inverse-distance far field | No orbital law or extra source follows just from a lower clock reading. |
@@ -49,11 +49,11 @@ aa0c54a4adb7a4cc34732a7f4ed6f0c84dc24c1792cdfc629b66cb1da963bc76  docs/framework
 
 ## First calculation
 
-**Candidate for 1.1, pending Lean verification.** Use the zero-profile [gravity background](https://github.com/gpartin/LeanGravityDerivation/blob/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d/LeanGravityDerivation/Stage2.lean). It has radius `R = 7565233/500000`, time step `h = 1/19`, and nonzero Ψ density `bath`. The vacuum radius 19 is a parameter in the equations, not the radius of this prepared background.
+**Verified in [Bath.lean](LeanDarkMatterDerivation/Bath.lean).** Use the zero-profile [gravity background](https://github.com/gpartin/LeanGravityDerivation/blob/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d/LeanGravityDerivation/Stage2.lean). It has radius `R = 7565233/500000`, time step `h = 1/19`, and nonzero Ψ density `bath`. The vacuum radius 19 is a parameter in the equations, not the radius of this prepared background.
 
 At a chosen site let the current unperturbed fields be `χ = c e₃` and `Ψ = p e₃` using ordinary one-based axes. Then `|c| = R`, `|p|² = bath`. The next unperturbed χ is `z c e₃` with `|z| = 1` and `Re z = 1 − h² K/2`, where K is the gravity reference's squared recurrence frequency. Change the current Ψ at this site to `p e₃ + a e₁`. Keep χ on both initial layers unchanged and leave all neighbors on the reference. Use the previous Ψ layer of the reference for this first lemma.
 
-Only the chosen site has a nonzero oriented area at this layer. Hence `G = 24 W` there and the initial χ spring difference is zero. Expanding the χ force predicts
+Only the chosen site has a nonzero oriented area at this layer. Hence `G = 24 W` there and the initial χ spring difference is zero. Expanding the χ force gives
 
 ```text
 β = 48/361,  λ = 1 + β
@@ -63,25 +63,25 @@ Only the chosen site has a nonzero oriented area at this layer. Hence `G = 24 W`
   = −h² |a|² [2 λ Re z − h² (β² bath + λ² |a|²)].
 ```
 
-The transverse term contributes to the norm and must be kept. For Lean, first prove the identity from the incident variation. The rational bounds `0 < bath < 63` and `0 < K < 56` then give the following estimate for `0 ≤ |a|² ≤ 1`.
+The transverse term contributes to the norm and must be kept. Theorem `bath_step` checks the proposed next vector against all χ variations of the incident potential at that site. The rational bounds `0 < bath < 63` and `0 < K < 56` then give the following estimate for `0 ≤ |a|² ≤ 1`.
 
 ```text
 bracket ≥ 2 λ (1 − 56/722) − (63 β² + λ²)/361 > 2
 ```
 
-Thus the proposed first-step change in squared norm is negative for a nonzero perturbation in that interval. At zero amplitude require exact cancellation. The polynomial expansion and rational estimate have been checked algebraically outside Lean. Connecting them to the native Lean variation is still open.
+Thus the first-step change in squared norm is negative for a nonzero perturbation in that interval. Theorem `bath_change` gives the identity including exact cancellation at zero, `margin_gt` the estimate and `bath_dent` the strict decrease. These are local χ results conditional on the stated initial magnitudes.
 
 This calculation tests dent creation only. The initial packet for the full theorem must additionally pass the transport and clearance tests. In particular the spatial area term is active for this perturbation even though it vanishes for the aligned background.
 
 ## Analytic route to persistence
 
-Let `xₙ = χₙ − χₙ(control)` at any site, `Fₙ` the corresponding full acceleration difference, and `m` the clearance layer. Telescope the two-layer recurrence. For every integer `k ≥ 1` the proposed identity is
+Let `xₙ = χₙ − χₙ(control)` at any site, `Fₙ` the corresponding full acceleration difference, and `m` the clearance layer. Telescope the two-layer recurrence. For every integer `k ≥ 1` the identity is
 
 ```text
 xₘ₊ₖ = xₘ + k(xₘ − xₘ₋₁) + h² Σⱼ₌₀…ₖ₋₁ (k − j) Fₘ₊ⱼ.
 ```
 
-Prove this once by induction. Bound the weighted force sum over the relevant C19 neighborhoods from admissible field data and the coupled equations. The bound itself cannot be an unexplained hypothesis. A useful first estimate for the summed contribution is `h² k(k+1) B_F/2` when a uniform bound `‖F‖ ≤ B_F` has been proved. If cancellation matters, retain the signed projection on the rotating reference before estimating norms. Use
+Theorem `accumulated` in [Memory.lean](LeanDarkMatterDerivation/Memory.lean) proves this by induction in the transverse sector. Its argument m denotes the preceding layer, so the formula here starts at Lean index m + 1. Theorem `memory_bound` gives the weighted sum estimate. Bound the weighted force sum over the relevant C19 neighborhoods from admissible field data and the coupled equations. The bound itself cannot be an unexplained hypothesis. A useful first estimate for the summed contribution is `h² k(k+1) B_F/2` when a uniform bound `‖F‖ ≤ B_F` has been proved. If cancellation matters, retain the signed projection on the rotating reference before estimating norms. Use
 
 ```text
 ‖χₙ‖² − ‖χₙ(control)‖² = 2 Re ⟨χₙ(control), xₙ⟩ + ‖xₙ‖²

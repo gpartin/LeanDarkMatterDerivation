@@ -1,31 +1,40 @@
 # LeanDarkMatterDerivation
 
-**V1 proof plan · December 16, 2026 · Paper 45 v40.5 / FlatV37**
-**Status:** Planning only. The three deductions below are open. No dark-matter theorem has been proved here.
+**Paper 45 v40.5 / FlatV37 · December 16, 2026 · Stage 1 partially proved**
 
-## What would count as success?
+Can ordinary moving matter leave a depression in χ after it has gone, large enough for a substrate observer to infer an extended excess of gravitating matter?
 
-Can a passing concentration of matter leave an extended depression in χ that lasts long enough for an observer to infer more gravitating matter than the visible source accounts for?
+## What Lean establishes
 
-We seek **one mathematical example** under the unchanged equations. An allowed preparation can specify a background, a moving disturbance and how to read it. The equations must produce the dent, its persistence and the excess signal. No galaxy catalogue, simulation, fitted lifetime, prescribed halo, or explanation of how the initial state formed is required.
+An initially undented lattice can develop a dent as a conserved Ψ phase charge crosses a face. The dent continues to deepen for another update. In one prepared launch the starting site has zero Ψ on both subsequent layers. **The surrounding load is the problem.** The bonds connected to that site then account for more energy there than the whole local reading before the site cleared.
 
-The endpoint is a **finite, halo-like excess inferred from clock readings**. This is narrower than explaining astronomical dark matter. The word *apparent* matters. A disturbance can carry real field energy. We will neither count it twice nor claim that an observer has found a new particle.
+[Combined result](LeanDarkMatterDerivation.lean) · [Proof stages](STAGES.md) · [Action, pins and populated reference](FOUNDATIONS.md)
 
-| Order | Required result | Existing proof we can use | What remains |
-| --- | --- | --- | --- |
-| 1 | A freely moving source creates a dent and leaves the region | Core action and centered evolution, gravity reference family | Construct the passage and prove departure without switching anything off |
-| 2 | The same history retains an extended measurable dent | Exact local forces, C19 geometry and gravity clock definition | Bound the recovery and show a spatial contrast survives a complete measurement |
-| 3 | An observer infers an extended excess over visible matter | Gravity clock response and inverse-distance calibration on a specified family | Derive the readings on the moving history, calibrate the comparison and prove a strict excess |
-| Finish | One witness satisfies all three results | No existing combined theorem | Assemble the proofs without changing histories or assuming the conclusion |
+| Required result | Status |
+|---|---|
+| 1. A matter concentration dents χ and leaves | Dent creation, phase transport and single-site Ψ clearance proved. Independent clearance of a region still open. |
+| 2. An extended dent survives departure | Exact accumulation formula and a two-reading local field contrast proved. No extended, quiet measurement window yet. |
+| 3. An internal observer infers a spatially extended excess | Open. The ordinary-source gravity calibration has a different background. |
+| One history satisfying all three | Open. No halo or physical dark-matter result claimed. |
 
-[Detailed derivation steps and acceptance conditions](STAGES.md) · [Exact equations, dependencies and first calculation](FOUNDATIONS.md)
+## Reading the proof
 
-**Next task:** Start at 1.1. Prove the local Ψ-induced change in χ on the existing rotating background. The candidate identity in [Foundations](FOUNDATIONS.md#first-calculation) is a hand calculation awaiting Lean. A single tick alone establishes neither passage nor memory.
+1. [Base](LeanDarkMatterDerivation/Base.lean) proves the reduced formulas solve the infinite-lattice action against **all** complex variations. [Flow](LeanDarkMatterDerivation/Flow.lean) derives the local phase balance including time-dependent χ.
+2. [Launch](LeanDarkMatterDerivation/Launch.lean), [Passage](LeanDarkMatterDerivation/Passage.lean) and [Witness](LeanDarkMatterDerivation/Witness.lean) give two compact initial preparations and their freely evolving histories. The bare pulse and the shaped pulse have the same charge transfer.
+3. [Clearance](LeanDarkMatterDerivation/Clearance.lean) and [Wake](LeanDarkMatterDerivation/Wake.lean) test for rebound, surrounding load, spatial support and the gravity library's magnitude reading. [Memory](LeanDarkMatterDerivation/Memory.lean) sums the full force difference over any finite interval.
+4. [Energy](LeanDarkMatterDerivation/Energy.lean) and [Return](LeanDarkMatterDerivation/Return.lean) check the cost against the gravity library's own local energy allocation.
+5. [Bath](LeanDarkMatterDerivation/Bath.lean) verifies the separate first-step calculation on the populated gravity reference. Its result cannot be spliced into the vacuum history.
 
-## Scope of the answer
+The next construction should allow time for the packet to leave. Compare the local load and the surrounding bonds over a later interval, with no auxiliary drive. Increasing the initial cancellation at the center cannot solve the immediate rebound problem in this family.
 
-The plan follows the finite-existence strategy of [Dark Energy v1](https://github.com/gpartin/LeanDarkEnergyDerivation/blob/a17b8326a6982231586fd0cad19fa6befad17b45/README.md). It borrows the proof strategy only. No pulse result or chosen cosmological fraction is a premise. A successful witness need not be typical, permanent, or unique.
+## Verification
 
-V1 does not require fitting rotation curves, reproducing a particular halo profile or abundance, deriving lensing, demonstrating stable stellar orbits, or proving a continuum cosmology. Those claims stay outside the theorem. There are no optional proof stages.
+Use the pinned toolchain and dependencies in the Lake manifest. From this directory run
 
-This local project contains documentation only. It has no Lean build targets yet. Use the two pinned owner libraries when implementation begins. Keep this project separate from the gravity and dark-energy releases and from LeanPool.
+```sh
+python verify.py
+```
+
+The verifier builds the project, checks coverage of the compiled proof modules and rejects placeholders, custom axioms and dependencies beyond `propext`, `Classical.choice` and `Quot.sound`. The verifier and audit are adapted from the pinned LeanGravityDerivation. This checks formal deductions and dependencies. Whether the defined quantities suffice to identify moving matter is a separate physical question.
+
+The target is a finite existence result in the spirit of [Dark Energy v1](https://github.com/gpartin/LeanDarkEnergyDerivation/blob/a17b8326a6982231586fd0cad19fa6befad17b45/README.md). All examples use exact identities and inequalities. No simulations, trajectory replays, galaxy fits, prescribed halos, additional fields or changes to the equations enter the proof.

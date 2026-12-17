@@ -1,6 +1,6 @@
 # V1 derivation stages
 
-[Overview](README.md) · [Governing equations and proposed first lemma](FOUNDATIONS.md)
+[Overview](README.md) · [Governing equations and first lemma](FOUNDATIONS.md)
 
 ## Work backward from the claim
 
@@ -10,7 +10,7 @@ A lower value of χ at one site could be a passing disturbance. A persistent but
 2. A spatially extended change survives its departure.
 3. The remaining contrast would make an observer infer an extended excess over the present visible source.
 
-All steps marked **open** are proposed obligations. Proposed Lean names describe the intended interfaces. The [import ledger](FOUNDATIONS.md#existing-proofs-and-their-limits) lists what is already available.
+All steps marked **open** are proposed obligations. Theorem names attached to proved steps refer to the local Lean sources. The [import ledger](FOUNDATIONS.md#existing-proofs-and-their-limits) lists what is already available.
 
 ## Proof rules
 
@@ -24,23 +24,47 @@ All steps marked **open** are proposed obligations. Proposed Lean names describe
 
 **Question.** Can a concentration carried by Ψ depress χ and then leave the affected region under the two native equations?
 
-**1.1 · Open · Derive the initial response.** Begin with the zero-profile rotating reference from the gravity proof. Its Ψ background is populated. Perturb only Ψ on a bounded set. Leave both initial χ layers equal to the reference. First check the transverse one-site identity in Foundations, including the effect of the reciprocal area term on the direction of χ. Compare squared norms with the reference. Lift the identity to the chosen packet's loading region or replace the trial packet if its spatial terms cancel the depression.
+**1.1 · Proved for two preparations · Initial response.** On the gravity reference, `bath_step` checks the full χ row at the excited site against every complex direction. `bath_change` and `bath_dent` prove the norm result in [Foundations](FOUNDATIONS.md#first-calculation) including the transverse response. This is a one-step statement. The separate compact passage uses the uniform vacuum reference, whose free evolution is proved by `control_free`. Both of its initial χ layers are identical to the control everywhere.
 
-**1.2 · Open · Establish actual transport.** Define an excess matter reading independently of the χ dent. Start with excess Ψ density over the rotating bath together with a two-layer transport witness, such as an outward bond energy transfer derived from the action. Prove that the moving excitation carries the identified load. A dip in an oscillating amplitude, a change of basis or the motion of a maximum is insufficient. Keep the longitudinal bath, transverse pulse and any residual material load distinguishable. If the diagnostic only identifies a field pulse, report that narrower result until its matter interpretation is justified.
+**1.2 · Proved for a field current · Physical interpretation open.** Use the invariant transverse sector Ψ = p e₁, χ = c e₃. The proof of `native_step` tests arbitrary Ψ and χ variations, including directions outside the sector. `free` supplies all future layers on the infinite lattice. `massive_row` and `rest_mass` identify the nonzero linear Ψ restoring coefficient at χ = 19. The transport tag is an exact phase charge. With A = cp and the common factor 1/h omitted, the balance reads
 
-**1.3 · Open · Prove passage and clearance.** Construct a compact launch on two layers, with its outgoing phase or velocity fixed initially. Use the C19 domain of dependence to restrict the symbolic calculation to a finite region. For a symmetric launch group sites only when the update preserves that symmetry. Prove the load enters or occupies the region, depresses χ, moves outward across its boundary and falls below a derived bound there. Bound any return during the reading window. Ambient Ψ may remain. Prove any residual or displaced matter contribution small enough to charge against the final comparison. An observation point outside the matter distribution is not by itself a departure proof.
+```text
+Qₙ(i) = Im(conj(pₙ(i)) pₙ₊₁(i))
+Jₙ(i,d) = (2h²/361) w_d Im(conj(Aₙ(i+d)) Aₙ(i))
+Qₙ₋₁(i) − Qₙ(i) = Σ_d Jₙ(i,d)
+```
 
-**Deliverable:** `passage_creates_dent` supplies one free history, its reference, a loaded interval, a clearance event, a positive dent and a bound on remaining visible loading. All later steps use these same objects.
+`balance` and `reverse_flux` prove local conservation and opposite endpoint signs even with live, nonuniform χ. For h = 1/19, O the origin and R its +x neighbor, the initial data are
 
-**Failure check.** A parallel Ψ perturbation may keep the exterior area zero and fail to travel. A transverse launch may travel but leave a large local load. Reject either as a passage witness if it misses the required result. Do not remove the source manually.
+| Field | O | R | Elsewhere |
+|---|---|---|---|
+| c₀, c₁ | 19 | 19 | 19 |
+| p₁ | 1 | −i | 0 |
+| p₀, bare | (312 − 4i)/361 | −312i/361 | 0 |
+
+R is already excited at layer 1. It initially has zero phase charge. Exactly 4/361 moves from O to R with zero flux on all other bonds leaving O. At layer 2, p₂(O) = 0 and χ at O has component 19 − 409/6859 − 4i/6859. This proves charge transfer. It does not identify this charge with electric charge, transported rest mass or all the energy in the packet.
+
+**1.3 · Partial · Departure from a region remains open.** Track the independent onsite indicator Lₙ = |pₙ|² + |pₙ₊₁ − pₙ|²/h². The second term catches a node with nonzero motion. `two_site_passage` and `bare_rebound` show that the bare pulse comes back with |p₃(O)| > 49/50. For a second preparation `launch` changes p₀ only on the 17 other neighbors to −(2/361) lap(p₁) − B. Here B is the local argument `launchBias`, unrelated to the action normalization. It is chosen analytically to cancel p₃(O) via `return_formula`. No later layer is edited. `passage_creates_dent` gives L₂(O) = 0 and a strictly deeper dent at layer 3. This cancellation is deliberately prepared. The χ depression and the charge transfer also occur without it.
+
+**Countercheck.** `occupied_shell` proves all 17 auxiliary neighbors then have |p₂| > 7. For any member of the launch family, let Eₙ be the local `Stage2.nativeEnergy` using layers n, n+1 and Lᵦ the directed area energy at O on layer 2. `energy_split` retains the spring, sixth-power well, kinetic terms and area bonds. `rebound_tradeoff` gives, for every real u ≥ 0,
+
+```text
+6859 u (1 − |p₃(O)|) ≤ 722 Lᵦ + 24 u².
+```
+
+This follows from the centered return equation and the nonnegativity of each weighted square (|A| − u)². The test values 107 and 143 enter only the inequality. `no_quiet_exit` proves that either |p₃(O)| > 1/4 or Lᵦ > E₁. For exact clearance `clearance_increases_energy` proves E₁ < 375 and E₂ ≥ Lᵦ > 678. The numbers are local readings in lattice units, with no claim of global energy creation or of a mass conversion. `interior` explains why clearing a whole neighborhood immediately is still harder. Two empty layers at a site and emptiness of all its neighbors on the first of those layers force zero Ψ there one layer earlier.
+
+**Next required deduction.** Allow a later departure time. Begin with the bare packet or a wider outgoing preparation with no auxiliary cancellation. Bound both local Ψ load and incident bond energy over a connected region on two separated post-passage readings. Carry the displaced excitation into the ordinary-source comparison. A witness must retain χ contrast after accounting for these loads. The current obstruction concerns the immediate window and this family only.
+
+**Deliverable so far.** [`passage_and_cost`](LeanDarkMatterDerivation.lean) combines passage, the two-layer local zero, the shell and energy checks and the magnitude contrast on one history. The Stage 1 claim about a departed concentration of matter remains open.
 
 ## 2. A measurable, extended dent survives
 
 **Question.** After the source leaves, is there a time during which surrounding clocks can actually measure a remaining spatial pattern?
 
-**2.1 · Open · Bound what fills the dent.** Subtract the freely evolved control from the exact centered χ equation. Retain the previous-layer velocity, local restoring force, remaining Ψ load, area coupling and full vector spring. Use the exact summed recurrence in Foundations to bound the change after clearance. Derive the time window from the field data and inequalities. The flat vacuum well alone gives no lifetime on a populated background.
+**2.1 · Partial · Bound what fills the dent.** Theorems `gap_step`, `velocity_sum` and `accumulated` subtract two free histories and sum the full χ recurrence. Theorem `memory_bound` bounds the weighted remainder given a force bound. Deriving that bound on a cleared region is open. Retain the previous-layer velocity, local restoring force, remaining Ψ load, area coupling and full vector spring. Use the exact summed recurrence in Foundations to bound the change after clearance. Derive the time window from the field data and inequalities. The flat vacuum well alone gives no lifetime on a populated background.
 
-**2.2 · Open · Show spatial extent.** Choose nested three-dimensional sampling regions around the cleared source location. Use at least three distinct radial bands for the two comparisons in Stage 3. Define their angular coverage and averaging weights independently of the response. Prove a positive depression across a region of nonzero width and a difference between bands during the same interval. Use C19 symmetries or explicit bounds on directional variation. A single trail, one favorable ray, or one isolated depressed site cannot establish an extended halo. Do not assume spherical symmetry of a cubic lattice.
+**2.2 · Open · Show spatial extent.** Theorem `initial_extent` limits the first dent in this preparation to O and R. Choose nested three-dimensional sampling regions around the cleared source location. Use at least three distinct radial bands for the two comparisons in Stage 3. Define their angular coverage and averaging weights independently of the response. Prove a positive depression across a region of nonzero width and a difference between bands during the same interval. Use C19 symmetries or explicit bounds on directional variation. A single trail, one favorable ray, or one isolated depressed site cannot establish an extended halo. Do not assume spherical symmetry of a cubic lattice.
 
 **2.3 · Open · Establish usable persistence.** Show the interval starts after clearance and spans at least one complete local measurement with two separated readings. Bound the contribution from direct passage of the original packet, prompt outward propagation and residual Ψ. Keep any independent χ disturbance in the energy accounting. If the reading exists only on the passing front, stop at a propagating signal. A weak dent can spread quickly through the spring even when the local restoring force is small.
 
@@ -50,7 +74,7 @@ All steps marked **open** are proposed obligations. Proposed Lean names describe
 
 **Question.** Would the remaining signal be interpreted as additional gravitating matter using the same calibration as ordinary matter?
 
-**3.1 · Open · Derive the observable.** Start with the gravity library's normalized magnitude clock, `C = ‖χ‖ / 19`. Its definition is available. Its interpretation as a running clock on this new history requires proof. Construct a substrate clock or phase comparison and show how its readings recover the contrast, including errors from the varying background. Use native timing or ruler ratios to identify the bands. Fix a reference clock and synchronization protocol. Compare each reading to its matched ordinary background. A raw array of χ values or counted site separations alone gives only a field diagnostic.
+**3.1 · Open · Derive the observable.** Theorems `reading_sq` and `local_contrast` establish two reduced magnitude readings at O below control, the later one lower. These are field diagnostics. Start with the gravity library's normalized magnitude clock, `C = ‖χ‖ / 19`. Its definition is available. Its interpretation as a running clock on this new history requires proof. Construct a substrate clock or phase comparison and show how its readings recover the contrast, including errors from the varying background. Use native timing or ruler ratios to identify the bands. Fix a reference clock and synchronization protocol. Compare each reading to its matched ordinary background. A raw array of χ values or counted site separations alone gives only a field diagnostic.
 
 **3.2 · Open · Calibrate without assuming gravity for the wake.** For ordinary comparison sources, derive the response of the same observable using the gravity library, with a positive, independently measured source strength. Prefer the finite C19 kernel. The existing inverse-distance theorem is a first-order far-field limit for specified sources. Do not apply it directly to a changing dent. Prove a positive calibration and control the finite-amplitude, finite-distance and timing errors, or restrict the entire claim explicitly to a first-order comparison. Count the present visible source, including the departed packet wherever it now lies. Bound its response, delays, and any remaining material loading. Do not define visible mass by inverting the same clock signal.
 
