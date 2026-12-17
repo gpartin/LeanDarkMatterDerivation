@@ -67,7 +67,10 @@ theorem untouched (q s i) (e : i ≠ O) :
   simp [path,stream,pre,hit,mark,e]
 
 theorem atCenter (q s) : lap (after q s).c O = -24*(r:ℂ)*shift q s := by
-  rw [pair_mean _ ((r:ℂ)*z) ((r:ℂ)*z) (by intro d; simp [after,mark,face0,shift])]
+  have shell (d : C19Neighbor) : (after q s).c (nb O d) = (r:ℂ)*z := by
+    simp [after,mark,face0,shift]
+  have weights : ∑ d : C19Neighbor, (c19Weight d : ℂ) = 24 := by exact_mod_cast total_weight
+  simp only [mean_lap,shell,← Finset.sum_mul,weights]
   simp [after,mark]; ring
 
 end Dent.Inference

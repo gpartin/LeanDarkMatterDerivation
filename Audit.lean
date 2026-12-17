@@ -136,9 +136,14 @@ run_cmd do
 #print axioms Dent.Inference.point_calibration
 #print axioms Dent.Inference.measured
 #print axioms Dent.Inference.rates
+#print axioms Dent.Inference.atCenter
 #print axioms Dent.Inference.sum_zero
+#print axioms Dent.Inference.order
+#print axioms Dent.Inference.comparison
 #print axioms Dent.Inference.residual_clock_bias
 #print axioms Dent.Inference.exists_local_excess
+#print axioms Dent.Inference.propagate
+#print axioms Dent.Inference.finite_support
 #print axioms Dent.Inference.zero_tail
 #print axioms Dent.Inference.point_no_tail
 #print axioms Dent.Inference.control_energy
@@ -151,7 +156,10 @@ run_cmd do
 #print axioms Dent.Inference.ticking
 #print axioms Dent.Inference.identifies
 #print axioms Dent.Inference.distinguish
+#print axioms Dent.Inference.second_live
+#print axioms Dent.Inference.error_budget
 #print axioms Dent.Inference.reliable
+#print axioms Dent.Inference.both_noise
 #print axioms Dent.Inference.stable_window
 #print axioms Dent.Inference.material_window
 #print axioms Dent.Inference.material_clock_inference

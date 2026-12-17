@@ -49,23 +49,18 @@ def localClock (y : ℕ → Slice) (n : ℕ) (i : Dent.Site) : ℝ :=
 def source (y : ℕ → Slice) (i : Dent.Site) :=
   48*D*(1 - localClock y 1 i / localClock y 0 i)
 
-theorem scalar_history (q s : ℝ) (m : MaterialReadout s) (hq : q = 5 ∨ q = -5)
-    (i : Dent.Site) (n : ℕ) :
+theorem scalar_history (q s : ℝ) (i : Dent.Site) (n : ℕ)
+    (p : (path q s (n+1)).p i ≠ 0) :
     localClock (path q s) n i = V37CycleClockLoad.clock (state (path q s (n+1))) i := by
-  have p : (path q s (n+1)).p i ≠ 0 := by
-    intro e
-    have k := m.turns q hq i n
-    simp [charge,e] at k
   unfold localClock
   rw [show path q s (n+2) = advance (path q s n) (path q s (n+1)) by rw [path,stream]]
   exact scalar_read _ _ _ p
 
-theorem scalar_estimate (q s : ℝ) (hs : 0 < s) (m : MaterialReadout s)
-    (hq : q = 5 ∨ q = -5) :
+theorem scalar_estimate (q s : ℝ) (hs : 0 ≤ s) :
     source (path q s) O = report (input (path q s) O) := by
-  rw [source,scalar_history q s m hq,scalar_history q s m hq]
+  rw [source,scalar_history q s O 1 (second_live q s O),scalar_history q s O 0 (material q s hs O)]
   change _ = localEstimate (sensor (path q s) 0 O)
-  rw [localEstimate,localDrop,sensor_pair q s hs.le]
+  rw [localEstimate,localDrop,sensor_pair q s hs]
 
 attribute [local irreducible] path source report input excess
 
@@ -76,8 +71,8 @@ theorem scalar_witness :
       source (path 5 s) O = source (path (-5) s) O ∧
       source (path (-5) s) O < excess (-5) s := by
   obtain ⟨s,p,m,_⟩ := material_clock_inference
-  have a := scalar_estimate 5 s p m (.inl rfl)
-  have b := scalar_estimate (-5) s p m (.inr rfl)
+  have a := scalar_estimate 5 s p.le
+  have b := scalar_estimate (-5) s p.le
   exact ⟨s,p,m,m.dynamics.bias.1,lt_of_lt_of_eq m.overestimate a.symm,
     a.trans (m.equalEstimate.trans b.symm),lt_of_eq_of_lt b m.underestimate⟩
 

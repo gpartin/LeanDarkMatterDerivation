@@ -33,30 +33,31 @@ theorem report_cont (p : Samples) (b : p.2.1 ≠ 0) (c : p.2.2.1 ≠ 0)
 theorem read_exact (q s : ℝ) (hs : 0 ≤ s) :
     report (input (path q s) O) = decode (observed q s) O := center_estimate q s hs
 
-theorem error_budget {s f g k : ℝ} (p : 0 < s)
-    (hi : f < 2100*s) (lo : 29000*s < g)
-    (x : 4900*s < k) (y : k < 5000*s)
-    {u v : ℝ} (du : |u - k| < 600*s) (dv : |v - k| < 600*s) :
+/-- An estimate may vary by the smaller of its two strict comparison margins. -/
+theorem error_budget {f g k u v : ℝ}
+    (du : |u - k| < min (k - 2*f) (g - k)) (dv : |v - k| < min (k - 2*f) (g - k)) :
     2*f < u ∧ v < g := by
-  rw [abs_lt] at du dv
-  constructor <;> linarith
+  have left := (abs_lt.mp (du.trans_le (min_le_left _ _))).1
+  have right := (abs_lt.mp (dv.trans_le (min_le_right _ _))).2
+  constructor <;> linarith only [left,right]
+
+theorem second_live (q s : ℝ) (i : Dent.Site) : (path q s 2).p i ≠ 0 := by
+  intro e
+  have u := second_population q s i
+  rw [e] at u
+  exact background_interior.1.ne (by simpa [wt] using u)
 
 /-- A noise radius in the four complex samples. It can shrink with the signal.
 No uniform precision or sample timing accuracy is assumed. -/
-theorem reliable (q s : ℝ) (hs : 0 < s) :
+theorem reliable (q s : ℝ) (hs : 0 ≤ s) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ x : Samples, dist x (input (path q s) O) < δ →
-      |report x - decode (observed q s) O| < 600*s := by
-  have c : (path q s 2).p O ≠ 0 := by
-    intro e
-    have u := second_population q s O
-    rw [e] at u
-    exact background_interior.1.ne (by simpa [wt] using u)
+      |report x - decode (observed q s) O| < ε := by
   have r : (readPair (sensor (path q s) 0 O)).1 ≠ 0 := by
-    rw [sensor_pair q s hs.le,baseline]; norm_num
-  have a := report_cont (input (path q s) O) (material q s hs.le O) c r
-  obtain ⟨δ,d,hδ⟩ := Metric.continuousAt_iff.mp a (600*s) (by positivity)
+    rw [sensor_pair q s hs,baseline]; norm_num
+  have a := report_cont (input (path q s) O) (material q s hs O) (second_live q s O) r
+  obtain ⟨δ,d,hδ⟩ := Metric.continuousAt_iff.mp a ε hε
   refine ⟨δ,d,fun x hx => ?_⟩
   have t := hδ hx
-  rwa [Real.dist_eq,read_exact q s hs.le] at t
+  rwa [Real.dist_eq,read_exact q s hs] at t
 
 end Dent.Inference
