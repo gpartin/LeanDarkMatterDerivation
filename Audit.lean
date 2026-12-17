@@ -14,26 +14,38 @@ private meta def allowedFoundationAxiom (name : Name) : Bool :=
 
 run_cmd do
   let expected : List String := ["LeanDarkMatterDerivation",
+    "LeanDarkMatterDerivation.Bands",
     "LeanDarkMatterDerivation.Base",
     "LeanDarkMatterDerivation.Bath",
+    "LeanDarkMatterDerivation.Bend",
     "LeanDarkMatterDerivation.Budget",
     "LeanDarkMatterDerivation.Clearance",
     "LeanDarkMatterDerivation.Coefficients",
+    "LeanDarkMatterDerivation.Columns",
     "LeanDarkMatterDerivation.Departure",
     "LeanDarkMatterDerivation.Energy",
     "LeanDarkMatterDerivation.Flow",
     "LeanDarkMatterDerivation.Jet",
     "LeanDarkMatterDerivation.Launch",
     "LeanDarkMatterDerivation.Ledger",
+    "LeanDarkMatterDerivation.Lift",
     "LeanDarkMatterDerivation.Memory",
     "LeanDarkMatterDerivation.Origin",
     "LeanDarkMatterDerivation.Passage",
+    "LeanDarkMatterDerivation.Patch",
     "LeanDarkMatterDerivation.Planes",
+    "LeanDarkMatterDerivation.Probe",
+    "LeanDarkMatterDerivation.Record",
     "LeanDarkMatterDerivation.Return",
     "LeanDarkMatterDerivation.Scale",
     "LeanDarkMatterDerivation.Share",
+    "LeanDarkMatterDerivation.Signal",
     "LeanDarkMatterDerivation.Signs",
+    "LeanDarkMatterDerivation.Silence",
+    "LeanDarkMatterDerivation.SpatialRow",
+    "LeanDarkMatterDerivation.Trace",
     "LeanDarkMatterDerivation.Transport",
+    "LeanDarkMatterDerivation.Volume",
     "LeanDarkMatterDerivation.Wake",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
@@ -73,3 +85,14 @@ run_cmd do
 #print axioms Dent.Late.simultaneous
 #print axioms Dent.Late.later_departure
 #print axioms Dent.Late.memory_after_departure
+#print axioms Dent.Spatial.planar_obstruction
+#print axioms Dent.Spatial.pair_lap
+#print axioms Dent.Spatial.lift
+#print axioms Dent.Spatial.check8
+#print axioms Dent.Spatial.radial
+#print axioms Dent.Spatial.phase_window
+#print axioms Dent.Spatial.mostly_spring
+#print axioms Dent.Spatial.survives
+#print axioms Dent.Spatial.extended_dent_after_passage
+#print axioms Dent.Spatial.unmarked_control
+#print axioms Dent.Spatial.wrong_sign

@@ -1,22 +1,22 @@
 # LeanDarkMatterDerivation
 
-**Paper 45 v40.5 / FlatV37 · December 17, 2026 · Later field-level departure proved**
+**Paper 45 v40.5 / FlatV37 · December 17, 2026 · Three-dimensional field result**
 
 Can a passing concentration of matter leave a depression in χ that an observer could mistake for an extended excess of gravitating matter?
 
 ## What Lean establishes
 
-A finite, prepared Ψ current can leave a patch with a χ dent while the local Ψ indicator and both types of incident bond energy are small relative to the dent. The proof covers two later readings on a 5-by-5 patch. It allows progressively weaker launches as the requested separation increases.
+On one freely evolving history, a prepared Ψ current leaves a measurable χ difference at all 27 sites of a three-dimensional patch. The dent deepens across three consecutive readings even as the local Ψ load and incident bond energy can be made small relative to the dent. The proof uses an initially uniform χ and a compact, three-axis Ψ preparation.
 
-**Bond energy and bond force give different answers.** After accounting for the accumulated forces from the bonds, the local terms explain 3–4% of the inward χ projection on layer 4 and 0.8–0.9% on layer 5. The signed remainder is positive. The full dent depends heavily on the interactions.
+**The dent is deepest on the outside.** For any ordinary comparison whose deficit is at least as large inside as outside, the inferred central excess has the wrong sign. The response of the actual displaced source still needs to be established.
 
-[Later proof and precise limits](LATER_DEPARTURE.md) · [Final field theorem](LeanDarkMatterDerivation/Origin.lean) · [Proof stages](STAGES.md) · [Action and dependencies](FOUNDATIONS.md)
+[Stage 2 analysis and bounds](STAGE2_SIGNAL.md) · [Combined theorem](LeanDarkMatterDerivation/Signal.lean) · [Stage 1](LATER_DEPARTURE.md) · [Proof stages](STAGES.md) · [Action and dependencies](FOUNDATIONS.md)
 
 | Required result | Status |
 |---|---|
-| 1. Dent creation and departure | Proved for a field phase current and relative clearance. The earlier small pulse still fails immediate quiet departure. Identification with physical moving matter remains open. |
-| 2. Extended persistence | Two readings on a finite patch. No long-lived three-dimensional halo or established measurement window. |
-| 3. An internal observer infers excess mass | Open. A full ordinary-source comparison including the displaced field is required. |
+| 1. Dent creation and departure | Proved for a field current and relative clearance, including on the three-axis preparation. Identification with physical moving matter remains open. |
+| 2. Extended persistence | Proved for three phase-tagged field records on a complete finite patch. Separating a lasting wake from a passing disturbance and establishing a usable internal measurement window remain open. |
+| 3. An internal observer infers excess mass | Open. The sign test excludes a central excess for the comparison above. |
 | One history satisfying all three physical claims | Open. |
 
 ## Earlier proofs and controls
@@ -26,8 +26,7 @@ A finite, prepared Ψ current can leave a patch with a χ dent while the local �
 3. [Clearance](LeanDarkMatterDerivation/Clearance.lean) and [Wake](LeanDarkMatterDerivation/Wake.lean) test for rebound, surrounding load, spatial support and the gravity library's magnitude reading. [Memory](LeanDarkMatterDerivation/Memory.lean) sums the full force difference over any finite interval.
 4. [Energy](LeanDarkMatterDerivation/Energy.lean) and [Return](LeanDarkMatterDerivation/Return.lean) check the cost against the gravity library's own local energy allocation.
 5. [Bath](LeanDarkMatterDerivation/Bath.lean) verifies the separate first-step calculation on the populated gravity reference. Its result cannot be spliced into the vacuum history.
-
-The next construction should allow time for the packet to leave. Compare the local load and the surrounding bonds over a later interval, with no auxiliary drive. Increasing the initial cancellation at the center cannot solve the immediate rebound problem in this family.
+6. [The planar construction](LATER_DEPARTURE.md) gives two later readings on a 5-by-5 patch. The local terms account for 3–4% of the inward projection on layer 4 and 0.8–0.9% on layer 5. Those fractions apply only to that preparation.
 
 ## Verification
 

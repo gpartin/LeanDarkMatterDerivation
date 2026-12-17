@@ -1,0 +1,81 @@
+/- Copyright (c) 2026 Greg D. Partin. Released under the MIT license. -/
+import LeanDarkMatterDerivation.Origin
+
+noncomputable section
+namespace Dent.Spatial
+open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedAction Dent.Late
+open scoped BigOperators ComplexConjugate Topology
+open Filter
+
+attribute [local irreducible] q
+
+/-- The earlier patch cannot be counted as a quiet 3D shell. On a complete outer
+plane a leading Ψ amplitude remains. This statement concerns that launch only. -/
+theorem planar_obstruction {i : Site} (hi : inside 2 i) (he : plane i = 2) :
+    ∀ᶠ t in 𝓝 (0:ℝ), 0 < t → t^2/2 < wt ((story t 4).p i) := by
+  have heq : (q 4 0).p i = 1 := by rw [(hit4 i (inc hi (by decide))).1,he]; rfl
+  have c : Continuous (fun t => wt ((q 4 t).p i)) := cont_wt.comp (sc 4 i).1
+  have a : 1/2 < wt ((q 4 0).p i) := by rw [heq]; norm_num [wt]
+  have g := rising (continuous_const (y := (1/2:ℝ))) c a
+  filter_upwards [g] with t h ht
+  simp only [story,encode,wt_scale]
+  rw [div_eq_mul_one_div]
+  exact mul_lt_mul_of_pos_left h (sq_pos_of_pos ht)
+
+abbrev K := Fin 5
+def fold8 (x : ℤ) : K :=
+  if x%8=0 then 0 else if x%8=1 ∨ x%8=7 then 1 else
+  if x%8=2 ∨ x%8=6 then 2 else if x%8=3 ∨ x%8=5 then 3 else 4
+
+def lo : K → K := ![1,0,1,2,3]
+def up : K → K := ![1,2,3,4,3]
+
+theorem folded (x : ℤ) :
+    let j := fold8 x
+    (fold8 (x-1) = lo j ∧ fold8 (x+1) = up j) ∨
+    (fold8 (x-1) = up j ∧ fold8 (x+1) = lo j) := by
+  have cases : x%8=0 ∨ x%8=1 ∨ x%8=2 ∨ x%8=3 ∨ x%8=4 ∨ x%8=5 ∨ x%8=6 ∨ x%8=7 := by omega
+  rcases cases with e|e|e|e|e|e|e|e <;>
+    simp [fold8,Int.add_emod,Int.sub_emod,e,lo,up]
+
+def idx (i : Site) (a : Fin 3) := fold8 (i a)
+abbrev Axis := K → ℤ
+abbrev Pair := K → K → ℤ
+def line (f : Axis) (i : Site) := f (idx i 0) + f (idx i 1) + f (idx i 2)
+def pairs (f : Pair) (i : Site) :=
+  f (idx i 0) (idx i 1) + f (idx i 1) (idx i 2) + f (idx i 2) (idx i 0)
+def A (f : Axis) (j : K) := 6*(2*f j - f (lo j) - f (up j))
+def B (f : Pair) (j k : K) :=
+  20*f j k - 4*(f (lo j) k + f (up j) k + f j (lo k) + f j (up k)) -
+    (f (lo j) (lo k) + f (lo j) (up k) + f (up j) (lo k) + f (up j) (up k))
+
+def ZL (g : Site → ℤ) (i : Site) :=
+  ∑ d : C19Neighbor, (if d.val < 6 then (2:ℤ) else 1) * (g i - g (nb i d))
+
+theorem line_lap (f : Axis) (i : Site) : ZL (line f) i = line (A f) i := by
+  have h (x : ℤ) : f (fold8 (x-1)) + f (fold8 (x+1)) =
+      f (lo (fold8 x)) + f (up (fold8 x)) := by
+    rcases folded x with ⟨l,r⟩|⟨l,r⟩ <;> rw [l,r]; ring
+  simp [ZL,line,idx,nb,infiniteGeometry,c19Coord,Fin.sum_univ_succ,A,← sub_eq_add_neg]
+  linear_combination -6 * h (i 0) -6 * h (i 1) -6 * h (i 2)
+
+def raw (f : Pair) (x y : ℤ) :=
+  20*f (fold8 x) (fold8 y) -
+    4*(f (fold8 (x-1)) (fold8 y) + f (fold8 (x+1)) (fold8 y) +
+       f (fold8 x) (fold8 (y-1)) + f (fold8 x) (fold8 (y+1))) -
+    (f (fold8 (x-1)) (fold8 (y-1)) + f (fold8 (x-1)) (fold8 (y+1)) +
+     f (fold8 (x+1)) (fold8 (y-1)) + f (fold8 (x+1)) (fold8 (y+1)))
+
+theorem raw_eq (f : Pair) (x y : ℤ) : raw f x y = B f (fold8 x) (fold8 y) := by
+  unfold raw B
+  rcases folded x with ⟨a,b⟩|⟨a,b⟩ <;>
+    rcases folded y with ⟨c,d⟩|⟨c,d⟩ <;> rw [a,b,c,d] <;> ring
+
+set_option maxHeartbeats 800000 in
+theorem pair_lap (f : Pair) (i : Site) : ZL (pairs f) i = pairs (B f) i := by
+  unfold pairs idx
+  rw [← raw_eq,← raw_eq,← raw_eq]
+  simp [ZL,nb,infiniteGeometry,c19Coord,Fin.sum_univ_succ,raw,← sub_eq_add_neg]
+  ring
+
+end Dent.Spatial
