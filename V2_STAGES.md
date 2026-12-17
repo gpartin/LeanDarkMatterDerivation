@@ -14,9 +14,9 @@ Two of the five required deductions are complete. The other three have separate 
 | 2. Propagation | Complete. The response can spread into a fixed 19-site region while the larger sum cancels. | None |
 | 3. Memory | Partial. A periodic current sustains a dent. A finite ring carries current on two layers. | Establish persistent support on the localized history used for 4 and 5. |
 | 4. Energy excess | Partial. A separate aligned launch shows a 9–10% excess. The circulating ring undercounts at the first reading. | Show an excess against the actual local energy on the moving history. |
-| 5. Motion | Open. An isolated axial probe has an outward first response, equal to the standing controls. | Show sustained extra inward response with an isolated, matched probe. |
+| 5. Motion | Open. On one bond, equal outward flow on layer 3 reverses on layer 4. Circulation gives a small inward excess over the (1, 1) control. | Show sustained extra inward response with an isolated, matched probe. |
 
-The four-site ring breaks the previous flat cancellation off axis. Source Ψ stays exactly zero on axis throughout the full history. Reversing the circulation leaves the axial measurement unchanged for all times. Equality between a circulating and standing preparation is established only through the first nonzero response. Compare these two after layer 3 before considering a new launch. Keep the V1 decoder's calibration limits explicit.
+The four-site ring breaks the previous flat cancellation off axis. Source Ψ stays exactly zero on axis throughout the full history. Reversing the circulation leaves the axial measurement unchanged for all times. The [return proof](RING_RETURN.md) distinguishes the two preparations on layer 4 through the mixed area term. Next check the complete probe transfer across the cut, including possible compensation on other bonds. A single positive difference leaves sustained motion open. Keep the V1 decoder's calibration limits explicit.
 
 [Compact moving source and external probe](COMPACT.md) · [Main comparison](LeanDarkMatterDerivation/CompactResult.lean) · [Propagation delay](LeanDarkMatterDerivation/CompactDelay.lean)
 

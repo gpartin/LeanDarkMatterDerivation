@@ -10,7 +10,7 @@ Aim for a localized, current-bearing dent that gives an inward excess over a mat
 
 ## What the test decided
 
-[ring_test](LeanDarkMatterDerivation/RingResult.lean) in the `Dent.Ring` namespace brings the comparisons onto the same free history. The ring creates a dent. The detector stays clear of source Ψ. The first measured transfer on the central bond is outward and the same as in an energy-matched standing pattern. The 19-site inference at dent onset lies below the native energy increment. These are negative results for this preparation and these readings. Later transfer compared with a standing pattern has not been determined.
+[ring_test](LeanDarkMatterDerivation/RingResult.lean) in the `Dent.Ring` namespace brings the comparisons onto the same free history. The ring creates a dent. The detector stays clear of source Ψ. The first measured transfer on the central bond is outward and the same as in an energy-matched standing pattern. The 19-site inference at dent onset lies below the native energy increment. These are negative results for this preparation and these readings. The [next reading](RING_RETURN.md) reverses sign in both cases. The circulating case has a small positive excess over the (1, 1) standing control.
 
 ### Launch and controls
 
@@ -45,4 +45,4 @@ At the off-axis corner (1,1,0), the transmitted carrier amplitude is 4(a+b)/361.
 
 ### Where to resume
 
-The first discriminating question is whether the off-axis interference can return through χ and change the on-axis current relative to a standing pattern after layer 3. Compare the same samples and the same energy budget over consecutive readings. No search over orientation can change the layer-3 result at fixed unit load. Use [the V2 plan](V2_STAGES.md) to track the remaining common-history requirements. Run `python verify.py` from this repository to reproduce the build and compiled-declaration audit.
+The [return proof](RING_RETURN.md) establishes a difference on layer 4. Next, account for the other bonds carrying probe charge across the same cut. Determine whether redistribution elsewhere cancels the difference and compare the signed regional clock estimate against the same energy budget. No search over orientation can change the layer-3 result at fixed unit load. Use [the V2 plan](V2_STAGES.md) to track the remaining common-history requirements. Run `python verify.py` from this repository to reproduce the build and compiled-declaration audit.

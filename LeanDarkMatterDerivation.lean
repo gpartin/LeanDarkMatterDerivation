@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Greg D. Partin. Released under the MIT license. -/
-import LeanDarkMatterDerivation.RingResult
+import LeanDarkMatterDerivation.ReturnResult
+import LeanDarkMatterDerivation.ReturnPath
 import LeanDarkMatterDerivation.CompactEdge
 
 noncomputable section

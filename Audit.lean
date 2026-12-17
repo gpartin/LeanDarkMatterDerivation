@@ -121,6 +121,14 @@ run_cmd do
     "LeanDarkMatterDerivation.RingClock",
     "LeanDarkMatterDerivation.RingMirror",
     "LeanDarkMatterDerivation.RingResult",
+    "LeanDarkMatterDerivation.ReturnAlgebra",
+    "LeanDarkMatterDerivation.ReturnForce",
+    "LeanDarkMatterDerivation.ReturnMasks",
+    "LeanDarkMatterDerivation.ReturnAxis",
+    "LeanDarkMatterDerivation.ReturnCuts",
+    "LeanDarkMatterDerivation.ReturnReadout",
+    "LeanDarkMatterDerivation.ReturnPath",
+    "LeanDarkMatterDerivation.ReturnResult",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -304,3 +312,17 @@ run_cmd do
 #print axioms Dent.Ring.direction_blind
 #print axioms Dent.Ring.equal_response
 #print axioms Dent.Ring.ring_test
+#print axioms Dent.Ring.Return.probe_ok
+#print axioms Dent.Ring.Return.chi_ok
+#print axioms Dent.Ring.Return.c3_ok
+#print axioms Dent.Ring.Return.u3_ok
+#print axioms Dent.Ring.Return.u4_ok
+#print axioms Dent.Ring.Return.c4_ok
+#print axioms Dent.Ring.Return.cuts
+#print axioms Dent.Ring.Return.orders
+#print axioms Dent.Ring.Return.scaled
+#print axioms Dent.Ring.Return.clock_scaled
+#print axioms Dent.Ring.Return.return_path
+#print axioms Dent.Ring.Return.inward_bounds
+#print axioms Dent.Ring.Return.clock_order
+#print axioms Dent.Ring.Return.return_test
