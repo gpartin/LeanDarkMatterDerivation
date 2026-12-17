@@ -129,6 +129,12 @@ run_cmd do
     "LeanDarkMatterDerivation.ReturnReadout",
     "LeanDarkMatterDerivation.ReturnPath",
     "LeanDarkMatterDerivation.ReturnResult",
+    "LeanDarkMatterDerivation.PlaneData",
+    "LeanDarkMatterDerivation.PlaneFields",
+    "LeanDarkMatterDerivation.PlaneSupport",
+    "LeanDarkMatterDerivation.PlaneScale",
+    "LeanDarkMatterDerivation.PlaneNumbers",
+    "LeanDarkMatterDerivation.PlaneResult",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -326,3 +332,23 @@ run_cmd do
 #print axioms Dent.Ring.Return.inward_bounds
 #print axioms Dent.Ring.Return.clock_order
 #print axioms Dent.Ring.Return.return_test
+#print axioms Dent.Ring.Plane.share_id
+#print axioms Dent.Ring.Plane.p3
+#print axioms Dent.Ring.Plane.b3
+#print axioms Dent.Ring.Plane.b4
+#print axioms Dent.Ring.Plane.crossing
+#print axioms Dent.Ring.Plane.support_u
+#print axioms Dent.Ring.Plane.finite_plane
+#print axioms Dent.Ring.Plane.plane_scaled
+#print axioms Dent.Ring.Plane.early
+#print axioms Dent.Ring.Plane.spin3W
+#print axioms Dent.Ring.Plane.spin3E
+#print axioms Dent.Ring.Plane.one3W
+#print axioms Dent.Ring.Plane.one3E
+#print axioms Dent.Ring.Plane.spin4W
+#print axioms Dent.Ring.Plane.spin4E
+#print axioms Dent.Ring.Plane.one4W
+#print axioms Dent.Ring.Plane.one4E
+#print axioms Dent.Ring.Plane.bounds
+#print axioms Dent.Ring.Plane.remainder
+#print axioms Dent.Ring.Plane.plane_test

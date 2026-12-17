@@ -23,6 +23,8 @@ Use positive for transfer toward the ring. [The combined theorem](LeanDarkMatter
 
 The circulating launch has a **higher squared local clock rate** at the near sample on layer 4. Under the clock-deficit convention this is a smaller local deficit than in the standing control. A regional inference uses a signed sum across a boundary. The one-site clock ordering alone cannot tell us the sign of that sum.
 
+The [whole-plane comparison](RING_PLANE.md) shows that the surrounding bonds more than cancel this positive excess.
+
 ## How the signal gets back
 
 At layer 3, compare the 18 directed neighbors of the near sample. The weighted differences of χ alone agree between the two histories. The weighted differences of the probe amplitude alone agree as well. But each site multiplies its own χ and probe amplitude *before* the weighted sum in the exterior-area term. Products retain correlations that separate averages lose.
