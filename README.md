@@ -12,7 +12,7 @@ The positive central estimate is exactly balanced by negative estimates on the 1
 
 A local material wave gives the observer two readings of the gravity library's normalized χ magnitude. Four consecutive Ψ intensities and three squared changes suffice. The proof assumes the observer can record those quantities in native units. It establishes what the record determines, without constructing a separate device to acquire or store it.
 
-[Stage 3 results and proof map](CLOCK_INFERENCE.md) · [Scalar witness](LeanDarkMatterDerivation/Intensity.lean) · [Red-team review](V1_REVIEW.md) · [V1 stages](STAGES.md) · [V2 regional tests and limitations](V2_STAGES.md) · [V2 nonaligned current, inward transfer and cancellation](NONALIGNED.md) · [V2 compact source and matched controls](COMPACT.md) · [Action and pins](FOUNDATIONS.md)
+[Stage 3 results and proof map](CLOCK_INFERENCE.md) · [Scalar witness](LeanDarkMatterDerivation/Intensity.lean) · [Red-team review](V1_REVIEW.md) · [V1 stages](STAGES.md) · [V2 regional tests and limitations](V2_STAGES.md) · [V2 nonaligned current, inward transfer and cancellation](NONALIGNED.md) · [V2 compact source and matched controls](COMPACT.md) · [V2 circulating source and isolated probe](RING.md) · [Action and pins](FOUNDATIONS.md)
 
 | Required comparison | Status |
 |---|---|

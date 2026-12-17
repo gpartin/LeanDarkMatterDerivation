@@ -4,6 +4,20 @@
 
 ## Current status
 
+[Circulating source and isolated probe](RING.md) · [Combined ring theorem](LeanDarkMatterDerivation/RingResult.lean)
+
+Two of the five required deductions are complete. The other three have separate results. For a positive V2 result, one free history must meet all three together.
+
+| Deduction | Verified so far | What remains for V2 |
+|---|---|---|
+| 1. Boundary | Complete. All internal bonds cancel in the signed estimate. | None |
+| 2. Propagation | Complete. The response can spread into a fixed 19-site region while the larger sum cancels. | None |
+| 3. Memory | Partial. A periodic current sustains a dent. A finite ring carries current on two layers. | Establish persistent support on the localized history used for 4 and 5. |
+| 4. Energy excess | Partial. A separate aligned launch shows a 9–10% excess. The circulating ring undercounts at the first reading. | Show an excess against the actual local energy on the moving history. |
+| 5. Motion | Open. An isolated axial probe has an outward first response, equal to the standing controls. | Show sustained extra inward response with an isolated, matched probe. |
+
+The four-site ring breaks the previous flat cancellation off axis. Source Ψ stays exactly zero on axis throughout the full history. Reversing the circulation leaves the axial measurement unchanged for all times. Equality between a circulating and standing preparation is established only through the first nonzero response. Compare these two after layer 3 before considering a new launch. Keep the V1 decoder's calibration limits explicit.
+
 [Compact moving source and external probe](COMPACT.md) · [Main comparison](LeanDarkMatterDerivation/CompactResult.lean) · [Propagation delay](LeanDarkMatterDerivation/CompactDelay.lean)
 
 The energy-matched finite square test gives zero extra inward transfer from the sideways phase current throughout the interior observation window. Its first nonzero transfer is outward and occurs after direct overlap. The full signed estimate cancels for any finite layer. This tests a restricted family. The general extra-attraction question remains open.
@@ -68,7 +82,7 @@ The layer-3 clock reconstruction uses samples through layer 4. The middle row es
 
 [The nonaligned witness](LeanDarkMatterDerivation/SheetResult.lean) uses an independent component of the same Ψ field as a live probe on a current-bearing sheet. Including both flanks, the normalized charge centroid moves inward on the first response. Starting from uniform χ instead reverses the sign. The two initial energies differ. The V1 decoder still gives zero across the full launch period.
 
-The [compact follow-up](COMPACT.md) now tests a localized source with two independent controls. The next source must break the cancellation demonstrated in CompactPhase or explicitly probe the finite boundary after it can affect the detector. Retain the energy and overlap checks.
+The [compact follow-up](COMPACT.md) now tests a localized source with two independent controls. The [ring test](RING.md) addresses directional cancellation, retains the energy check and eliminates direct source overlap at the receiver.
 
 ## Reproduction
 

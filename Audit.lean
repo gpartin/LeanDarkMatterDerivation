@@ -108,6 +108,19 @@ run_cmd do
     "LeanDarkMatterDerivation.CompactEdge",
     "LeanDarkMatterDerivation.CompactResult",
     "LeanDarkMatterDerivation.CompactDelay",
+    "LeanDarkMatterDerivation.RingAxis",
+    "LeanDarkMatterDerivation.RingSource",
+    "LeanDarkMatterDerivation.RingStencil",
+    "LeanDarkMatterDerivation.RingMasks",
+    "LeanDarkMatterDerivation.RingResponse",
+    "LeanDarkMatterDerivation.RingArea",
+    "LeanDarkMatterDerivation.RingMeter",
+    "LeanDarkMatterDerivation.RingLoop",
+    "LeanDarkMatterDerivation.RingExterior",
+    "LeanDarkMatterDerivation.RingBudget",
+    "LeanDarkMatterDerivation.RingClock",
+    "LeanDarkMatterDerivation.RingMirror",
+    "LeanDarkMatterDerivation.RingResult",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -263,3 +276,31 @@ run_cmd do
 #print axioms Dent.Compact.compact_comparison
 #print axioms Dent.Compact.delay
 #print axioms Dent.Compact.before_front
+#print axioms Dent.Ring.preserve
+#print axioms Dent.Ring.dark_axis
+#print axioms Dent.Ring.free
+#print axioms Dent.Ring.axial
+#print axioms Dent.Ring.matched_energy
+#print axioms Dent.Ring.stencil_ok
+#print axioms Dent.Ring.spatial
+#print axioms Dent.Ring.twice
+#print axioms Dent.Ring.expansions
+#print axioms Dent.Ring.response
+#print axioms Dent.Ring.interference
+#print axioms Dent.Ring.projected
+#print axioms Dent.Ring.readout
+#print axioms Dent.Ring.universal
+#print axioms Dent.Ring.sign
+#print axioms Dent.Ring.turns
+#print axioms Dent.Ring.early_quiet
+#print axioms Dent.Ring.reference
+#print axioms Dent.Ring.cancellation
+#print axioms Dent.Ring.off_axis
+#print axioms Dent.Ring.per_site
+#print axioms Dent.Ring.accounting
+#print axioms Dent.Ring.sum_reading
+#print axioms Dent.Ring.comparison
+#print axioms Dent.Ring.reversed
+#print axioms Dent.Ring.direction_blind
+#print axioms Dent.Ring.equal_response
+#print axioms Dent.Ring.ring_test
