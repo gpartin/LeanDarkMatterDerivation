@@ -81,6 +81,21 @@ run_cmd do
     "LeanDarkMatterDerivation.PatchMeter",
     "LeanDarkMatterDerivation.PatchRates",
     "LeanDarkMatterDerivation.PatchTest",
+    "LeanDarkMatterDerivation.SheetGeometry",
+    "LeanDarkMatterDerivation.SheetBalance",
+    "LeanDarkMatterDerivation.Through",
+    "LeanDarkMatterDerivation.Duo",
+    "LeanDarkMatterDerivation.Interface",
+    "LeanDarkMatterDerivation.Transfer",
+    "LeanDarkMatterDerivation.Inward",
+    "LeanDarkMatterDerivation.Net",
+    "LeanDarkMatterDerivation.FlatTest",
+    "LeanDarkMatterDerivation.Persistence",
+    "LeanDarkMatterDerivation.Hold",
+    "LeanDarkMatterDerivation.MeasuredShift",
+    "LeanDarkMatterDerivation.SheetClock",
+    "LeanDarkMatterDerivation.SheetResult",
+    "LeanDarkMatterDerivation.SheetAudit",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -190,3 +205,23 @@ run_cmd do
 #print axioms Dent.Inference.Region.reported
 #print axioms Dent.Inference.Region.patch_excess
 #print axioms Dent.Inference.Region.frozen_moment
+#print axioms Dent.Sheets.free_carrier
+#print axioms Dent.Sheets.maintained
+#print axioms Dent.Sheets.coupled_step
+#print axioms Dent.Sheets.coupled_free
+#print axioms Dent.Sheets.tracer_balance
+#print axioms Dent.Sheets.rest
+#print axioms Dent.Sheets.incoming
+#print axioms Dent.Sheets.weights
+#print axioms Dent.Sheets.outside
+#print axioms Dent.Sheets.new_dent
+#print axioms Dent.Sheets.inward_sign
+#print axioms Dent.Sheets.displacement
+#print axioms Dent.Sheets.small_signal
+#print axioms Dent.Sheets.finite_hold
+#print axioms Dent.Sheets.clock_bridge
+#print axioms Dent.Sheets.threshold
+#print axioms Dent.Sheets.trials
+#print axioms Dent.Sheets.existence
+#print axioms Dent.Sheets.paired
+#print axioms Dent.Sheets.local_shift_with_cancellation

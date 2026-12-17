@@ -2,7 +2,13 @@
 
 [Signed V1 results](STAGES.md) · [V1 limitations](V1_REVIEW.md) · [Fixed equations, hashes and pins](FOUNDATIONS.md)
 
-## Design review before calculation
+## Current status
+
+[Nonaligned proof and control](NONALIGNED.md) · [Combined Lean theorem](LeanDarkMatterDerivation/SheetAudit.lean)
+
+A separate periodic preparation now proves sustained loading by a current-bearing state and an initial inward material transfer. Its launch clock estimates cancel exactly over one period. The original aligned preparation below supplies an independent regional energy comparison. No single history combines an excess beyond ordinary matter with persistent attraction.
+
+## Original design review before calculation
 
 The target is a freely generated excess in the ordinary static C19 inference over the energy actually present within a fixed region, followed by an independent test of inward motion. The V1 launch, both phase signs, populated background, energy convention and v40.5 action stay fixed. Use exact finite sums, identities on the free recurrence and strict bounds on derivatives at zero transferred to a nonzero amplitude interval. No time stepping by simulation, injected later pulses, fitted sources, prescribed χ profile, altered action, discarded negative estimates or external force. V1 remains a separate signed release.
 
@@ -38,7 +44,7 @@ These deductions use the unchanged [v40.5 action and recorded hashes](FOUNDATION
 
 The layer-3 clock reconstruction uses samples through layer 4. The middle row establishes a positive estimate. Comparing it with the energy at layer 3 on this one-site history remains open. The separate preparation in step 4 cannot supply that comparison.
 
-### 3 · Persistence — criterion proved, replenishment unresolved
+### 3 · Persistence — criterion proved, sustained loading in the nonaligned case
 
 [`drive`, `budget` and `sustained`](LeanDarkMatterDerivation/Budget2.lean) give a necessary and sufficient condition for the sum of estimates over N readings to be positive, assuming nonzero χ at the measured middle layers. Add the field loading, restoring and spatial orientation terms, subtract the temporal turning contribution and compare with the change in the summed first difference of the dent. The exact normalization is in `forcing`. All contributions follow from the free update. A positive total would allow individual negative readings.
 
@@ -52,11 +58,13 @@ The layer-3 clock reconstruction uses samples through layer 4. The middle row es
 
 [`reported` and `patch_excess`](LeanDarkMatterDerivation/PatchTest.lean) transfer the calculation to local material readings and a nonzero interval. For every sufficiently small positive s, the 19-site estimate exceeds the positive energy increase by **more than 9% and less than 10%** for q = 5. The opposite preparation gives identical readings and a higher energy cost than the estimate. Including the next ring cancels the estimate exactly. This is a single-epoch result. The local records suffice algebraically. Delivering and synchronizing them across the region is a separate physical question.
 
-### 5 · Inward motion — the aligned phase-charge probe fails
+### 5 · Inward motion — aligned probe immobile, nonaligned initial transfer proved
 
 [`frozen_moment`](LeanDarkMatterDerivation/PatchTest.lean) proves every fixed spatially weighted sum of aligned Ψ phase charge stays constant for every update. Choosing a distance weighting cannot reveal inward motion of this quantity. The result leaves energy transport and nonaligned probes undecided.
 
-The next discriminating test requires a nonaligned native history with nonzero transport and a matched control. Use the existing boundary and energy tests on that same history before interpreting a displacement. A long-lived excess or an inward pull remains unproved. No continuum or observational conclusion follows.
+[The nonaligned witness](LeanDarkMatterDerivation/SheetResult.lean) uses an independent component of the same Ψ field as a live probe on a current-bearing sheet. Including both flanks, the normalized charge centroid moves inward on the first response. Starting from uniform χ instead reverses the sign. The two initial energies differ. The V1 decoder still gives zero across the full launch period.
+
+Next use the same boundary and native energy tests on a localized nonaligned history with an energy-matched control. Check the response outside the load and its persistence. The periodic case establishes neither net extra gravitating mass nor a sustained force.
 
 ## Reproduction
 
