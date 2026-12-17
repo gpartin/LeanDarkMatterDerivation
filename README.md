@@ -1,34 +1,25 @@
 # LeanDarkMatterDerivation
 
-**Paper 45 v40.5 / FlatV37 · December 17, 2026 · Two spatial preparations compared**
+**Paper 45 v40.5 / FlatV37 · December 17, 2026 · Local clock inference**
 
-Can a passing concentration of matter leave a depression in χ that an observer could mistake for an extended excess of gravitating matter?
+Can prior Ψ activity make a residual χ dent look like more gravitating matter than the present source accounts for?
 
 ## What Lean establishes
 
-**A disturbance launched at just one site sends a front outward and leaves the deepest χ dent at the center.** On layers 3 and 4 the center is more than 60 times as deep as any other positive dent. Over 98% of the initial phase charge is still at the center. The two-layer Ψ load exceeds twice the deficit at both readings in native units. This preparation fails the clearance test.
+For one prepared family on the gravity derivation's populated background, the ordinary static clock estimator returns **more than twice the independently measured local energy increase**. Reversing the phase perturbation produces exactly the same clock readings with a larger energy increase than the estimate. The same dent can mislead in either direction.
 
-For any fixed finite observation window, the point launch has a bound on the ratio of the central deficit to the remaining load for sufficiently weak amplitudes. The bound may change with the window. [Single-site launch and proof](POINT_LAUNCH.md) · [Combined result](LeanDarkMatterDerivation/PointResult.lean) · [Finite-horizon theorem](LeanDarkMatterDerivation/Tail.lean)
+The positive central estimate is exactly balanced by negative estimates on the 18 neighbors. At any fixed finite layer the disturbance has zero extra asymptotic 1/r coefficient. This example establishes a transient local inference bias under a specified measurement rule. It supplies no net distant mass or galaxy halo.
 
-The earlier three-axis preparation gives relative clearance on a 27-site region but a deeper outer dent. The two results cannot supply the required central contrast and clearance on the same history.
+[Stage 3 results and proof map](CLOCK_INFERENCE.md) · [Combined theorem](LeanDarkMatterDerivation/Match.lean) · [Active plan](STAGES.md) · [Action and pins](FOUNDATIONS.md)
 
-[Stage 2 analysis and bounds](STAGE2_SIGNAL.md) · [Combined theorem](LeanDarkMatterDerivation/Signal.lean) · [Stage 1](LATER_DEPARTURE.md) · [Proof stages](STAGES.md) · [Action and dependencies](FOUNDATIONS.md)
-
-| Required result | Status |
+| Required comparison | Status |
 |---|---|
-| 1. Dent creation and departure | Proved for a field current and relative clearance, including on the three-axis preparation. Identification with physical moving matter remains open. |
-| 2. Extended persistence | Proved for three phase-tagged field records on a complete finite patch. Separating a lasting wake from a passing disturbance and establishing a usable internal measurement window remain open. |
-| 3. An internal observer infers excess mass | Open. The sign test excludes a central excess for the comparison above. |
-| One history satisfying all three physical claims | Open. |
+| Earlier Ψ loading changes χ | Proved with uniform initial χ on the gravity reference. |
+| χ still differs when Ψ amplitude returns | Proved on one freely evolving history. Two-layer motion and bond energy are included. |
+| Ordinary calibration versus actual energy | Proved for the local estimator and checked against an opposite phase control. |
+| Material instrument on a changing background | Open. The theorem uses the gravity library's magnitude clocks and assumes synchronized access. |
 
-## Earlier proofs and controls
-
-1. [Base](LeanDarkMatterDerivation/Base.lean) proves the reduced formulas solve the infinite-lattice action against **all** complex variations. [Flow](LeanDarkMatterDerivation/Flow.lean) derives the local phase balance including time-dependent χ.
-2. [Launch](LeanDarkMatterDerivation/Launch.lean), [Passage](LeanDarkMatterDerivation/Passage.lean) and [Witness](LeanDarkMatterDerivation/Witness.lean) give two compact initial preparations and their freely evolving histories. The bare pulse and the shaped pulse have the same charge transfer.
-3. [Clearance](LeanDarkMatterDerivation/Clearance.lean) and [Wake](LeanDarkMatterDerivation/Wake.lean) test for rebound, surrounding load, spatial support and the gravity library's magnitude reading. [Memory](LeanDarkMatterDerivation/Memory.lean) sums the full force difference over any finite interval.
-4. [Energy](LeanDarkMatterDerivation/Energy.lean) and [Return](LeanDarkMatterDerivation/Return.lean) check the cost against the gravity library's own local energy allocation.
-5. [Bath](LeanDarkMatterDerivation/Bath.lean) verifies the separate first-step calculation on the populated gravity reference. Its result cannot be spliced into the vacuum history.
-6. [The planar construction](LATER_DEPARTURE.md) gives two later readings on a 5-by-5 patch. The local terms account for 3–4% of the inward projection on layer 4 and 0.8–0.9% on layer 5. Those fractions apply only to that preparation.
+The earlier transport and clearance results remain in the build. [Two-site](EARLY_CONTROLS.md), [planar](LATER_DEPARTURE.md), [three-axis](STAGE2_SIGNAL.md) and [single-site](POINT_LAUNCH.md) histories provide separate tests. No proof combines readings from different preparations to claim one physical event.
 
 ## Verification
 

@@ -71,7 +71,7 @@ bracket ≥ 2 λ (1 − 56/722) − (63 β² + λ²)/361 > 2
 
 Thus the first-step change in squared norm is negative for a nonzero perturbation in that interval. Theorem `bath_change` gives the identity including exact cancellation at zero, `margin_gt` the estimate and `bath_dent` the strict decrease. These are local χ results conditional on the stated initial magnitudes.
 
-This calculation tests dent creation only. The initial packet for the full theorem must additionally pass the transport and clearance tests. In particular the spatial area term is active for this perturbation even though it vanishes for the aligned background.
+This calculation tests dent creation only. The spatial area term is active for this perturbation. The [Stage 3 calculation](CLOCK_INFERENCE.md) uses the separate aligned sector and accounts for remaining source energy directly.
 
 ## Analytic route to persistence
 

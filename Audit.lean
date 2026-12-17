@@ -56,6 +56,16 @@ run_cmd do
     "LeanDarkMatterDerivation.PointResult",
     "LeanDarkMatterDerivation.Parity",
     "LeanDarkMatterDerivation.Tail",
+    "LeanDarkMatterDerivation.Aligned",
+    "LeanDarkMatterDerivation.Kick",
+    "LeanDarkMatterDerivation.Decoder",
+    "LeanDarkMatterDerivation.Meter",
+    "LeanDarkMatterDerivation.Rates",
+    "LeanDarkMatterDerivation.Response",
+    "LeanDarkMatterDerivation.Compensation",
+    "LeanDarkMatterDerivation.Excess",
+    "LeanDarkMatterDerivation.Exterior",
+    "LeanDarkMatterDerivation.Match",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -114,3 +124,18 @@ run_cmd do
 #print axioms Dent.Point.outward_loaded_peak
 #print axioms Dent.Point.no_tag_node
 #print axioms Dent.Point.finite_horizon
+#print axioms Dent.Inference.aligned_step
+#print axioms Dent.Inference.native_free
+#print axioms Dent.Inference.release
+#print axioms Dent.Inference.calibrated
+#print axioms Dent.Inference.point_calibration
+#print axioms Dent.Inference.measured
+#print axioms Dent.Inference.rates
+#print axioms Dent.Inference.sum_zero
+#print axioms Dent.Inference.residual_clock_bias
+#print axioms Dent.Inference.exists_local_excess
+#print axioms Dent.Inference.zero_tail
+#print axioms Dent.Inference.point_no_tail
+#print axioms Dent.Inference.control_energy
+#print axioms Dent.Inference.match_source
+#print axioms Dent.Inference.local_clock_excess_with_calibration
