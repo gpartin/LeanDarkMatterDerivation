@@ -66,6 +66,11 @@ run_cmd do
     "LeanDarkMatterDerivation.Excess",
     "LeanDarkMatterDerivation.Exterior",
     "LeanDarkMatterDerivation.Match",
+    "LeanDarkMatterDerivation.Receiver",
+    "LeanDarkMatterDerivation.Ticks",
+    "LeanDarkMatterDerivation.Margin",
+    "LeanDarkMatterDerivation.VersionOne",
+    "LeanDarkMatterDerivation.Intensity",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -139,3 +144,18 @@ run_cmd do
 #print axioms Dent.Inference.control_energy
 #print axioms Dent.Inference.match_source
 #print axioms Dent.Inference.local_clock_excess_with_calibration
+#print axioms Dent.Inference.recover
+#print axioms Dent.Inference.gain_cancel
+#print axioms Dent.Inference.sensor_pair
+#print axioms Dent.Inference.center_estimate
+#print axioms Dent.Inference.ticking
+#print axioms Dent.Inference.identifies
+#print axioms Dent.Inference.distinguish
+#print axioms Dent.Inference.reliable
+#print axioms Dent.Inference.stable_window
+#print axioms Dent.Inference.material_window
+#print axioms Dent.Inference.material_clock_inference
+#print axioms Dent.Inference.scalar_read
+#print axioms Dent.Inference.scalar_history
+#print axioms Dent.Inference.scalar_estimate
+#print axioms Dent.Inference.scalar_witness

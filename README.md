@@ -1,4 +1,4 @@
-# LeanDarkMatterDerivation
+# V1 · Local clock inference in a freely evolving C19 lattice
 
 **Paper 45 v40.5 / FlatV37 · December 17, 2026 · Local clock inference**
 
@@ -10,14 +10,17 @@ For one prepared family on the gravity derivation's populated background, the or
 
 The positive central estimate is exactly balanced by negative estimates on the 18 neighbors. At any fixed finite layer the disturbance has zero extra asymptotic 1/r coefficient. This example establishes a transient local inference bias under a specified measurement rule. It supplies no net distant mass or galaxy halo.
 
-[Stage 3 results and proof map](CLOCK_INFERENCE.md) · [Combined theorem](LeanDarkMatterDerivation/Match.lean) · [Active plan](STAGES.md) · [Action and pins](FOUNDATIONS.md)
+A local material wave gives the observer two readings of the gravity library's normalized χ magnitude. Four consecutive Ψ intensities and three squared changes suffice. The proof assumes the observer can record those quantities in native units. It establishes what the record determines, without constructing a separate device to acquire or store it.
+
+[Stage 3 results and proof map](CLOCK_INFERENCE.md) · [Scalar witness](LeanDarkMatterDerivation/Intensity.lean) · [Red-team review](V1_REVIEW.md) · [Active plan](STAGES.md) · [Action and pins](FOUNDATIONS.md)
 
 | Required comparison | Status |
 |---|---|
 | Earlier Ψ loading changes χ | Proved with uniform initial χ on the gravity reference. |
 | χ still differs when Ψ amplitude returns | Proved on one freely evolving history. Two-layer motion and bond energy are included. |
 | Ordinary calibration versus actual energy | Proved for the local estimator and checked against an opposite phase control. |
-| Material instrument on a changing background | Open. The theorem uses the gravity library's magnitude clocks and assumes synchronized access. |
+| Local material readout | Proved for a marked window. The central estimate needs no distant synchronization. |
+| Calibration and error | A second ratio readout cancels a common complex gain. A positive sample-error tolerance exists for each sufficiently small launch. |
 
 The earlier transport and clearance results remain in the build. [Two-site](EARLY_CONTROLS.md), [planar](LATER_DEPARTURE.md), [three-axis](STAGE2_SIGNAL.md) and [single-site](POINT_LAUNCH.md) histories provide separate tests. No proof combines readings from different preparations to claim one physical event.
 

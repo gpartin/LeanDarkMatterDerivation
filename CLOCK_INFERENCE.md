@@ -1,6 +1,6 @@
 # Stage 3 · What a χ dent tells a clock observer
 
-[Overview](README.md) · [Stages](STAGES.md) · [Action, hashes and dependencies](FOUNDATIONS.md) · [Combined theorem](LeanDarkMatterDerivation/Match.lean)
+[Overview](README.md) · [Stages](STAGES.md) · [Action, hashes and dependencies](FOUNDATIONS.md) · [Combined theorem](LeanDarkMatterDerivation/Intensity.lean)
 
 ## Answer
 
@@ -13,7 +13,7 @@ The question concerns an inference made from clock readings. Compare this infere
 There are three different levels of interpretation.
 
 - **Stored fields.** Two native complex three-vectors and their time companions obey the v40.5 action. The proof uses an aligned subspace and verifies the equations against unrestricted variations. The area vanishes by alignment. The χ spring and both local forces remain active.
-- **Available readings.** The gravity library assigns a clock value C = ‖χ‖/19. The central comparison uses the ratio to a neighbor in the same history. A synchronized set of readings and access to the C19 neighborhood are assumed. No physical clock hardware or communication protocol has been proved on this transient.
+- **Available readings.** The gravity library assigns C = ‖χ‖/19. The moving material Ψ field gives this quantity locally through intensity and kinetic observations. The local temporal comparison agrees with the center-to-neighbor ratio in this preparation. The full spatial sum is a mathematical check.
 - **Inference.** The observer applies an equilibrium first-order calibration to a changing signal. The independent comparison is native source energy above the control on the central site. This quantity includes field motion. It is neither a measured galaxy mass nor a count of matter particles. The sole continuum interpretation used here belongs to the original ordinary-source theorem.
 
 ## Where 1/r enters
@@ -72,4 +72,24 @@ The clock fields agree at **every** site on layer 2. The different kinetic contr
 
 [Exterior](LeanDarkMatterDerivation/Exterior.lean) also proves a finite-support result. Local differences on two initial layers remain confined to a finite set at each fixed finite update in these sectors. The resulting extra distant 1/r clock coefficient is zero at each such time, including for the earlier single-site launch. Taking distance to infinity at fixed time can move outside the signal's reach. This says nothing about observers inside an expanding signal front, a sustained source, or limits in which travel time increases with distance.
 
-The measured excess is a local, one-epoch result under an explicit clock rule. An actual observer interpretation still requires a material sampling and timing protocol that preserves the sign. A positive local estimate by itself cannot establish a halo.
+The measured excess is a local, one-epoch result under an explicit clock rule. The next section states the local sampling assumptions. A positive local estimate by itself cannot establish a halo.
+
+
+## How a material observer obtains the two numbers
+
+Use three consecutive values a, b, c of the local aligned Ψ component. Let A, B, C denote their squared magnitudes and let L = |b−a|², R = |c−b|². L and R are the squared changes entering material kinetic energy, with the known timestep factor removed. Here B is the middle intensity, unrelated to the kinetic normalization. The centered equation gives the reading at b when B > 0.
+
+```text
+Re(a/b) = (A+B−L)/(2B)
+Re(c/b) = (C+B−R)/(2B)
+clock(b) = sqrt(2 − Re(a/b) − Re(c/b) − h² B)
+         = h ‖χ(b)‖ = ‖χ(b)‖/19
+```
+
+The last equality uses the prepared timestep h = 1/19. The theorem `scalar_read` requires no reference population or absolute phase. The squared increments carry information that intensity alone would discard. Apply it to layers 0–2 and 1–3. The observer can report on layer 3, after the final increment is available. The measured clock values refer to layers 1 and 2. Their ratio is dimensionless.
+
+At the loaded site, the layer-1 reference equals every layer-2 neighbor clock. Thus the estimate there is 48 D times one minus the ratio of the second reading to the first. The factor comes from 12 D times the normalized weight sum 24/6. A site can identify the event by a fall in Ψ intensity from layer 1 to 2 within this window. The general spatial inverse still needs neighbor data.
+
+An alternative uses the three complex ratios a/b, b/c, d/c from four samples. It assumes the layer-2 intensity is the known reference population, proved by `second_population`. A common nonzero gain and phase cancel. The two reports agree exactly. The proved error neighborhood applies to complex samples in this ratio method. It does not cover independently noisy kinetic readings, unknown window shifts, or calibration drift.
+
+The gravity clock measures a normalized magnitude. A positive signed area between consecutive Ψ samples ensures a running reference. It does not equate that area's angular speed with the inferred magnitude. The gravity library's `common_chi_phase_step` illustrates why this distinction matters.

@@ -24,15 +24,21 @@ Use v40.5, two committed layers, freely evolving native fields and an unperturbe
 
 ## 3. What does the ordinary gravity rule infer?
 
-3.1 **Proved.** [Decoder](LeanDarkMatterDerivation/Decoder.lean) inverts the ordinary first-order C19 response locally. Check this against the gravity repository's measured point energy and inverse-distance limit. Use the neighboring reference clock on the disturbed solution. The finite-stencil inverse requires access to a synchronized set of clock readings.
+3.1 **Proved.** [Decoder](LeanDarkMatterDerivation/Decoder.lean) inverts the ordinary first-order C19 response locally. Check this against the gravity repository's measured point energy and inverse-distance limit. Use the neighboring reference clock on the disturbed solution. The general inverse needs synchronized readings. Step 3.4 removes this requirement at the center of the specific preparation.
 
 3.2 **Proved for the specified estimator.** [Rates](LeanDarkMatterDerivation/Rates.lean) and [Response](LeanDarkMatterDerivation/Response.lean) differentiate the two measurements independently. [Excess](LeanDarkMatterDerivation/Excess.lean) transfers strict margins to small positive launches. Opposite phase preparations give the same clock record and opposite inference errors.
 
 3.3 **Net excess fails for this example.** [Compensation](LeanDarkMatterDerivation/Compensation.lean) sums the central and surrounding inferred sources. [Exterior](LeanDarkMatterDerivation/Exterior.lean) proves the fixed-time distant clock difference has zero inverse-distance coefficient. Never infer a distant excess from the central estimate alone.
 
+3.4 **Proved at the level of local observables.** [Receiver](LeanDarkMatterDerivation/Receiver.lean) recovers two readings from ratios of consecutive Ψ samples. [Ticks](LeanDarkMatterDerivation/Ticks.lean) proves the wave remains live, identifies the loaded site within the marked window and distinguishes the signed preparations. The center's earlier clock equals the neighboring clocks at release. This identity lets one site compute the central estimate locally.
+
+3.5 **Proved for the stated errors.** [Margin](LeanDarkMatterDerivation/Margin.lean) and [VersionOne](LeanDarkMatterDerivation/VersionOne.lean) preserve the two strict signs under sufficiently small perturbations of the four complex samples for each launch. The proof covers amplitude and phase errors at the specified samples.
+
+3.6 **Proved without a phase reference.** [Intensity](LeanDarkMatterDerivation/Intensity.lean) recovers the magnitude clock from three local Ψ intensities and two squared increments on any aligned history with nonzero middle sample. Overlap two windows to recover the two clocks. Theorem `scalar_witness` gives the finite sign comparison, with all the conditions of `MaterialReadout` on those histories.
+
 ## Claim boundary
 
-`Dent.Inference.exists_local_excess` answers the local existence question under the gravity library's normalized χ magnitude clock and static linear calibration. The library energy is a local source proxy. Physical identification with visible matter remains open. For an actual inhabitant, the remaining operational step is to derive how a material instrument obtains these synchronized ratios on this changing background. Check clock drift and signal delays against the proved margin. This step needs no source evacuation. No proof of a galaxy halo, orbital dynamics or a new long-range source is claimed.
+V1 closes the mathematical readout question for the specified preparation and calibrated local observations. It assumes access to consecutive records. No autonomous recorder, hardware timing accuracy, distant clock network, visible-matter identification, orbital law or galaxy halo follows. See the [red-team findings](V1_REVIEW.md).
 
 ## Preserved results on other histories
 
