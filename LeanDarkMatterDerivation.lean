@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Greg D. Partin. Released under the MIT license. -/
-import LeanDarkMatterDerivation.SheetAudit
+import LeanDarkMatterDerivation.CompactDelay
+import LeanDarkMatterDerivation.CompactEdge
 
 noncomputable section
 namespace Dent

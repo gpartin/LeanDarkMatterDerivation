@@ -96,6 +96,18 @@ run_cmd do
     "LeanDarkMatterDerivation.SheetClock",
     "LeanDarkMatterDerivation.SheetResult",
     "LeanDarkMatterDerivation.SheetAudit",
+    "LeanDarkMatterDerivation.CompactPhase",
+    "LeanDarkMatterDerivation.CompactCone",
+    "LeanDarkMatterDerivation.CompactMeter",
+    "LeanDarkMatterDerivation.CompactSource",
+    "LeanDarkMatterDerivation.CompactLoading",
+    "LeanDarkMatterDerivation.CompactSign",
+    "LeanDarkMatterDerivation.CompactReference",
+    "LeanDarkMatterDerivation.CompactGravity",
+    "LeanDarkMatterDerivation.CompactCost",
+    "LeanDarkMatterDerivation.CompactEdge",
+    "LeanDarkMatterDerivation.CompactResult",
+    "LeanDarkMatterDerivation.CompactDelay",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -225,3 +237,29 @@ run_cmd do
 #print axioms Dent.Sheets.existence
 #print axioms Dent.Sheets.paired
 #print axioms Dent.Sheets.local_shift_with_cancellation
+#print axioms Dent.Compact.phase_lap
+#print axioms Dent.Compact.reduced
+#print axioms Dent.Compact.core
+#print axioms Dent.Compact.finite
+#print axioms Dent.Compact.same
+#print axioms Dent.Compact.signal_eq
+#print axioms Dent.Compact.compensated
+#print axioms Dent.Compact.law
+#print axioms Dent.Compact.separation
+#print axioms Dent.Compact.equal_energy
+#print axioms Dent.Compact.start_quiet
+#print axioms Dent.Compact.distinction
+#print axioms Dent.Compact.loading
+#print axioms Dent.Compact.external
+#print axioms Dent.Compact.early
+#print axioms Dent.Compact.unbiased
+#print axioms Dent.Compact.source_energy
+#print axioms Dent.Compact.negative_reading
+#print axioms Dent.Compact.actual_cost
+#print axioms Dent.Compact.edge_transport
+#print axioms Dent.Compact.integrated
+#print axioms Dent.Compact.overlap
+#print axioms Dent.Compact.deficit
+#print axioms Dent.Compact.compact_comparison
+#print axioms Dent.Compact.delay
+#print axioms Dent.Compact.before_front

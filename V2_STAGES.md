@@ -4,6 +4,10 @@
 
 ## Current status
 
+[Compact moving source and external probe](COMPACT.md) · [Main comparison](LeanDarkMatterDerivation/CompactResult.lean) · [Propagation delay](LeanDarkMatterDerivation/CompactDelay.lean)
+
+The energy-matched finite square test gives zero extra inward transfer from the sideways phase current throughout the interior observation window. Its first nonzero transfer is outward and occurs after direct overlap. The full signed estimate cancels for any finite layer. This tests a restricted family. The general extra-attraction question remains open.
+
 [Nonaligned proof and control](NONALIGNED.md) · [Combined Lean theorem](LeanDarkMatterDerivation/SheetAudit.lean)
 
 A separate periodic preparation now proves sustained loading by a current-bearing state and an initial inward material transfer. Its launch clock estimates cancel exactly over one period. The original aligned preparation below supplies an independent regional energy comparison. No single history combines an excess beyond ordinary matter with persistent attraction.
@@ -64,7 +68,7 @@ The layer-3 clock reconstruction uses samples through layer 4. The middle row es
 
 [The nonaligned witness](LeanDarkMatterDerivation/SheetResult.lean) uses an independent component of the same Ψ field as a live probe on a current-bearing sheet. Including both flanks, the normalized charge centroid moves inward on the first response. Starting from uniform χ instead reverses the sign. The two initial energies differ. The V1 decoder still gives zero across the full launch period.
 
-Next use the same boundary and native energy tests on a localized nonaligned history with an energy-matched control. Check the response outside the load and its persistence. The periodic case establishes neither net extra gravitating mass nor a sustained force.
+The [compact follow-up](COMPACT.md) now tests a localized source with two independent controls. The next source must break the cancellation demonstrated in CompactPhase or explicitly probe the finite boundary after it can affect the detector. Retain the energy and overlap checks.
 
 ## Reproduction
 
