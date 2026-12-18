@@ -65,8 +65,8 @@ theorem lift_lap {n : ℕ} {i : Site} (hi : inside n i) (F : Field) (g : Site �
   intro d _
   rw [← Complex.real_smul,map_smul,map_sub,smul_eq_mul,mul_left_comm,mul_sub]
   simp only [← show nb i d = infiniteGeometry.neighbor i d from rfl,e i (inc hi (by omega)),
-    e _ (outer hi d),Int.cast_mul,Int.cast_sub,c19Weight,apply_ite Int.cast]
-  split <;> norm_num
+    e _ (outer hi d),Int.cast_mul,Int.cast_sub,
+    Stage2.Stencil.c19_weight_is_integer_weight]
 
 theorem complex_rows (x y : Slice) (i : Site) :
     let p := y.p i
