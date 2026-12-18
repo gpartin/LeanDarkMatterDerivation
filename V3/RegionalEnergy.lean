@@ -1,3 +1,4 @@
+import LeanDarkMatterDerivation.CostScale
 import RegionalCheck
 
 noncomputable section
@@ -6,6 +7,19 @@ open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedActi
 open Dent Dent.Late Dent.Spatial
 open Dent.Inference.Region (ball gather)
 open DentOptics.Delay.Center Filter Topology
+
+theorem embeddedEnergy (x y : Slice) (i : Site) : energy x y i =
+    (wt (y.p i - x.p i) + wt (y.c i - x.c i))/(2*(1/19 : ℝ)^2) +
+    ((wt (x.c i)-361)^6/(4*19^8) + wt (x.c i)*wt (x.p i)/2 + wt (x.p i)^2/4) +
+    ∑ d, (c19Weight d/722 * wt (area x i - area x (nb i d)) +
+      c19Weight d/2 * wt (x.c (nb i d) - x.c i)) := by
+  rw [energy, ← embeddedFields, ← embeddedFields,
+    Dent.WakeTest.Budget.transverse (Dent.Sheets.embed x) (Dent.Sheets.embed y)]
+  simp only [sub_self, mul_zero, map_zero, add_zero, add_right_inj,
+    Dent.Sheets.embed, Dent.Sheets.row, Dent.Sheets.probe, area, wt]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
 
 /-- Energy divided by the squared launch amplitude, extended continuously
 at zero. The forward kinetic term uses both live fields. -/
@@ -22,7 +36,7 @@ theorem cost_eq (t : ℝ) (x y : Slice) (i : Site) :
     simp only [area,encode,product]; ring
   have b (u v : ℂ) : radius t u - radius t v = ((t^2:ℝ):ℂ) * (u-v) := by
     simp only [radius]; push_cast; ring
-  rw [energy_split,cost,mul_add,mul_add,Finset.mul_sum]
+  rw [embeddedEnergy,cost,mul_add,mul_add,Finset.mul_sum]
   apply congrArg₂ (· + ·)
   · simp only [encode,b,← mul_sub,wt_scale,density_scale]
     ring

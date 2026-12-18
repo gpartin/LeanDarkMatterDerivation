@@ -17,7 +17,7 @@ modules = ["DentBridge", "DentMomentum", "DentForce", "DentProbe", "DentSignal",
     "CenterRows", "CenterLift", "CenterOptics", "CenterRead", "CenterTransfer", "CenterDepth", "CenterWindow", "CenterContrast", "CenterDelays",
     "RegionalCheck", "RegionalEnergy", "RegionalForward", "RegionalSurplus"]
 inputs = [
-    (dm, "823e1508e65568db6d6bdc38c8b9f7305a2dfddf", "LeanDarkMatterDerivation.DynamicPulse"),
+    (dm, "0f34d373678f5fc92211c49ebe38862cd8477119", "LeanDarkMatterDerivation.DynamicPulse"),
     (lens, "330cf96f23d1d8394564776c45533498a5e6c3d8", "LightDeflection.GlobalImpulse"),
 ]
 
@@ -61,7 +61,8 @@ if {p.relative_to(root).as_posix()[:-5] for p in root.rglob("*.lean") if ".lake"
 for repo, _, target in inputs:
     targets = [target, "LightDeflection.BrightPlane"] if repo == lens else [target, 'LeanDarkMatterDerivation.Signal',
         'LeanDarkMatterDerivation.SpatialScale', 'LeanDarkMatterDerivation.DynamicObserver',
-        'LeanDarkMatterDerivation.Persistence']
+        'LeanDarkMatterDerivation.Persistence', 'LeanDarkMatterDerivation.CompactMeter',
+        'LeanDarkMatterDerivation.CostScale']
     subprocess.run([*lake_args(repo), "build", *targets], cwd=repo, check=True)
 path = capture(lens, [*lake_args(lens), "env", sys.executable, "-c",
                       "import os;print(os.environ['LEAN_PATH'])"])

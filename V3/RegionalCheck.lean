@@ -13,7 +13,7 @@ open DentOptics.Delay.Center Filter Topology
 open DentOptics (sampleProbe backAmp examples)
 
 def curvature (f : Site → ℝ) (i : Site) :=
-  ∑ j, c19Weight j * (f i - f (nb i j))
+  ∑ j, Dent.Dynamic.bondDifference f i j
 
 def estimated (x : Slice) :=
   ∑ i ∈ ball, 38 * curvature (fun j => 19 - ‖x.c j‖) i
@@ -42,20 +42,21 @@ def measuredEnergy (t : ℝ) (n : ℕ) :=
   ∑ i ∈ ball, Dent.Dynamic.account (Dent.Dynamic.logOf (source t))
     (fun j => Dent.WakeTest.Scale.beat (source t j) (source t (j+1))) n i
 
+theorem embeddedFields (x : Slice) : Dent.Sheets.fields (Dent.Sheets.embed x) = native x := by
+  have p (z : ℂ) : Dent.Sheets.xy z 0 = px z := by
+    funext k
+    fin_cases k <;> rfl
+  simp only [Dent.Sheets.embed, Dent.Sheets.fields, p, native]
+
 theorem observer (t : ℝ) (n : ℕ) :
     measuredEstimate t n = estimated (track t n) ∧
     measuredEnergy t n = ∑ i ∈ ball,
       Stage2.nativeEnergy (native (track t n)) (native (track t (n+1))) i := by
-  have same (j) : Dent.Sheets.fields (source t j) = native (track t j) := by
-    have p (z : ℂ) : Dent.Sheets.xy z 0 = px z := by
-      funext k
-      fin_cases k <;> rfl
-    simp only [source,Dent.Sheets.embed,Dent.Sheets.fields,p,native]
   constructor
   · simp only [measuredEstimate,Dent.Dynamic.reconstruct (admissible t),sameProjection]
     rfl
   · exact Finset.sum_congr rfl fun i _ => by
-      rw [Dent.Dynamic.audit (admissible t),same,same]
+      rw [Dent.Dynamic.audit (admissible t), source, source, embeddedFields, embeddedFields]
 
 def coefficient (n : ℕ) (t : ℝ) (i : Site) :=
   38 * depthCoeff n i t / (19 + ‖(track t n).c i‖)
@@ -72,6 +73,7 @@ theorem factor (n t) : estimated (track t n) = t^2 * normalized n t := by
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [curvature,curvature,Finset.mul_sum,Finset.mul_sum]
   refine Finset.sum_congr rfl fun d _ => ?_
+  simp only [Dent.Dynamic.bondDifference, Dent.Inference.Region.flux]
   rw [mul_left_comm 38,mul_left_comm (t^2),mul_sub,mul_sub (t^2),e,e]
 
 theorem regular (n : ℕ) : Continuous (normalized n) := by
@@ -101,8 +103,9 @@ theorem evaluated {n r : ℕ} {a : Col} (h : holds (series n 0) n r a) (hr : 2 �
       361^n * curvature (coefficient n 0) i = (signed a i:ℝ) := by
     rw [curvature,Finset.mul_sum,signed,← pair_lap,ZL,Int.cast_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [mul_left_comm,mul_sub,e i (inc hi (by decide)),e _ (outer hi j)]
-    simp [c19Weight]
+    simp only [Dent.Dynamic.bondDifference, Dent.Inference.Region.flux]
+    rw [mul_left_comm, mul_sub, e i (inc hi (by decide)),e _ (outer hi j)]
+    rw [Stage2.Stencil.c19_weight_is_integer_weight, Int.cast_mul, Int.cast_sub]
   have o : inside 0 Dent.O := by simp [inside,Dent.O]
   rw [normalized,gather,mul_add,u _ (inc o (by decide)),Finset.mul_sum,net,
     Int.cast_add,Int.cast_sum]
@@ -110,7 +113,7 @@ theorem evaluated {n r : ℕ} {a : Col} (h : holds (series n 0) n r a) (hr : 2 �
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 8000 in
-theorem signs : net w35 < 0 ∧ net w36 < 0 ∧ 0 < net w37 := by
+theorem signs : net (dataAt 35) < 0 ∧ net (dataAt 36) < 0 ∧ 0 < net (dataAt 37) := by
   simp only [net,C19Neighbor,Fin.sum_univ_succ]
   decide +kernel
 
@@ -120,15 +123,15 @@ theorem windowSigns : ∀ᶠ t in 𝓝 (0:ℝ), 0 < t →
   obtain ⟨a,b,c⟩ := signs
   have x : normalized 35 0 < 0 := by
     apply neg_of_mul_neg_right _ (by positivity : (0:ℝ) ≤ 361^35)
-    rw [evaluated c35 (by decide)]
+    rw [evaluated (certifiedHistory 35 (by decide)) (by decide)]
     exact_mod_cast a
   have y : normalized 36 0 < 0 := by
     apply neg_of_mul_neg_right _ (by positivity : (0:ℝ) ≤ 361^36)
-    rw [evaluated c36 (by decide)]
+    rw [evaluated (certifiedHistory 36 (by decide)) (by decide)]
     exact_mod_cast b
   have z : 0 < normalized 37 0 := by
     apply pos_of_mul_pos_right _ (by positivity : (0:ℝ) ≤ 361^37)
-    rw [evaluated c37 (by decide)]
+    rw [evaluated (certifiedHistory 37 (by decide)) (by decide)]
     exact_mod_cast c
   filter_upwards [(regular 35).continuousAt.eventually (gt_mem_nhds x),
     (regular 36).continuousAt.eventually (gt_mem_nhds y),

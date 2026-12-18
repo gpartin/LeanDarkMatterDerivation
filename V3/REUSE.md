@@ -2,13 +2,19 @@
 
 **Use one owner per theorem and one downstream proof per combination.** Keep Dark Matter V1/V2 and Lensing independently buildable. V3 lives in the downstream [Dark Matter proof folder](README.md). It can import both branches without either upstream library importing the other.
 
+## Shared results for the compact launch
+
+* [CenterRows](CenterRows.lean) generates `dataAt n` in place of the individual columns `w0` through `w37`. The previous recurrence proofs for layers 2–37 are instances of `checkedSteps` at indices 0–35. [CenterLift](CenterLift.lean) replaces the layer proofs `c0` through `c37` with `certifiedHistory`. Both the optical and regional arguments consume it.
+* The launch uses `Dent.Compact.enclosure` and `mem_box`. The V1 lift and the forward calculation use `Dent.Spatial.materialLaplacian`. Both use the same integer stencil and its real cast. The regional curvature sums `Dent.Dynamic.bondDifference`.
+* [RegionalEnergy](RegionalEnergy.lean) specializes `Dent.WakeTest.Budget.transverse` using the field identity also used for the observer. The research proof keeps the extra quiet layers and sign result needed for the optical detector. The [combined result](RegionalSurplus.lean) uses `regionalSurplus` directly.
+
 ## Reproduce this comparison
 
 Use sibling checkouts `LeanDarkMatterDerivation` and `LeanLensingDerivation` with Lean 4.36.0 and their manifest dependencies. The V3 directory must be present in the dark matter checkout. The following pins identify its upstream inputs.
 
 | Provider | Revision or location | Reused content |
 |---|---|---|
-| Dark Matter | `823e1508e65568db6d6bdc38c8b9f7305a2dfddf` | [DynamicPulse](../LeanDarkMatterDerivation/DynamicPulse.lean) · crest, area sum, original axial response |
+| Dark Matter | `0f34d373678f5fc92211c49ebe38862cd8477119` | [DynamicPulse](../LeanDarkMatterDerivation/DynamicPulse.lean) · crest, area sum, original axial response |
 | Lensing | `330cf96f23d1d8394564776c45533498a5e6c3d8` · local tag `v3.0.0-research` | [Native](../../LeanLensingDerivation/LightDeflection/Native.lean) · free unrestricted evolution. [CarrierEnergy](../../LeanLensingDerivation/LightDeflection/CarrierEnergy.lean) · transverse force split. [GlobalImpulse](../../LeanLensingDerivation/LightDeflection/GlobalImpulse.lean) · signed projection. [SpringBoundary](../../LeanLensingDerivation/LightDeflection/SpringBoundary.lean) · cancellation. |
 | Maxwell | `8ba1c40fa36fa88d01a8c658680f2f33d920c64f` | [Carrier](../../LeanMaxwellDerivation/LeanMaxwellDerivation/Carrier.lean) · native wave, mode and phase construction |
 | Gravity | `dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d` | [Stage2](../../LeanGravityDerivation/LeanGravityDerivation/Stage2.lean) · native forward energy |

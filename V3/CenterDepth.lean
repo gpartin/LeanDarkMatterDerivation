@@ -18,14 +18,14 @@ def testRow (a b : Col) (x y z : K) : Prop :=
 
 set_option maxHeartbeats 1200000 in
 theorem allDepths {i : Site} (hi : inside 1 i) :
-    testRow w34 w35 (idx i 0) (idx i 1) (idx i 2) ∧
-    testRow w35 w36 (idx i 0) (idx i 1) (idx i 2) ∧
-    testRow w36 w37 (idx i 0) (idx i 1) (idx i 2) := by
+    testRow (dataAt 34) (dataAt 35) (idx i 0) (idx i 1) (idx i 2) ∧
+    testRow (dataAt 35) (dataAt 36) (idx i 0) (idx i 1) (idx i 2) ∧
+    testRow (dataAt 36) (dataAt 37) (idx i 0) (idx i 1) (idx i 2) := by
   have all : ∀ u v w : Fin 2,
       let x := u.castLE (by decide : 2 ≤ 5)
       let y := v.castLE (by decide : 2 ≤ 5)
       let z := w.castLE (by decide : 2 ≤ 5)
-      testRow w34 w35 x y z ∧ testRow w35 w36 x y z ∧ testRow w36 w37 x y z := by
+      testRow (dataAt 34) (dataAt 35) x y z ∧ testRow (dataAt 35) (dataAt 36) x y z ∧ testRow (dataAt 36) (dataAt 37) x y z := by
     unfold testRow
     decide +kernel
   exact all ⟨_,Nat.lt_succ_of_le (limit_idx hi 0)⟩ ⟨_,Nat.lt_succ_of_le (limit_idx hi 1)⟩

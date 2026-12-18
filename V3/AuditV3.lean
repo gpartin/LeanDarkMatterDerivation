@@ -17,7 +17,8 @@ run_cmd do
     "DentFlight", "DentArrival", "DentTransit", "DentRim", "DentRay", "DentOpticalScale", "DentCertificate", "DentSigns", "DentDelayRead", "DentClear", "DentWindow", "DentDelays",
     "CenterRows", "CenterLift", "CenterOptics", "CenterRead", "CenterTransfer", "CenterDepth", "CenterWindow", "CenterContrast", "CenterDelays",
     "RegionalCheck", "RegionalEnergy", "RegionalForward", "RegionalSurplus"]
-  for m in expected ++ ["LeanDarkMatterDerivation.DynamicObserver", "LeanDarkMatterDerivation.Persistence",
+  for m in expected ++ ["LeanDarkMatterDerivation.CompactMeter", "LeanDarkMatterDerivation.CostScale",
+      "LeanDarkMatterDerivation.DynamicObserver", "LeanDarkMatterDerivation.Persistence",
       "LeanDarkMatterDerivation.SpatialScale", "LeanDarkMatterDerivation.Signal", "LightDeflection.BrightPlane", "LightDeflection.GlobalImpulse", "LightDeflection.CarrierEnergy",
       "LeanDarkMatterDerivation.DynamicPulse", "LeanMaxwellDerivation.Carrier"] do
     unless env.header.moduleNames.any (fun n => n.toString == m) do
@@ -52,6 +53,8 @@ run_cmd do
 #print axioms DentOptics.Delay.clearedIff
 #print axioms DentOptics.Delay.threeDelays
 #print axioms DentOptics.Delay.clearedVisit
+#print axioms DentOptics.Delay.Center.checkedSteps
+#print axioms DentOptics.Delay.Center.certifiedHistory
 #print axioms DentOptics.Delay.Center.centralDelays
 #print axioms DentOptics.Delay.Center.decomposed
 #print axioms DentOptics.Delay.Center.control

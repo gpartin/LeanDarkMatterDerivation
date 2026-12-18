@@ -13,11 +13,11 @@ theorem strictMargin :
       normalized 37 0 < 49035 * ledger 37 0 := by
   obtain ⟨a,b,c⟩ := comparisonCodes
   have l := bill_eq
-  have n := evaluated c37 (by decide)
+  have n := evaluated (certifiedHistory 37 (by decide)) (by decide)
   have pos : (0:ℝ) < 722 * 361^37 := by positivity
-  have ee : (722 * 361^37:ℝ) * ledger 37 0 = 361^37 * (bill w37:ℝ) := by
+  have ee : (722 * 361^37:ℝ) * ledger 37 0 = 361^37 * (bill (dataAt 37):ℝ) := by
     rw [← l]; ring
-  have en : (722 * 361^37:ℝ) * normalized 37 0 = 722 * (net w37:ℝ) := by
+  have en : (722 * 361^37:ℝ) * normalized 37 0 = 722 * (net (dataAt 37):ℝ) := by
     rw [mul_assoc,n]
   refine ⟨?_,?_,?_⟩
   · apply pos_of_mul_pos_right _ (by norm_num : (0:ℝ) ≤ 722)
@@ -69,7 +69,8 @@ theorem combinedSurplus (M : ℝ) (hM : 0 < M) :
   have c : ∀ᶠ t in 𝓝[>] (0:ℝ), t < 1/M :=
     (gt_mem_nhds (by positivity : (0:ℝ) < 1/M) : ∀ᶠ t in 𝓝 (0:ℝ), t < 1/M).filter_mono
       nhdsWithin_le_nhds
-  obtain ⟨t,⟨sign,hw,hr,hd⟩,ht,sm,margin⟩ := (h.and (b.and (c.and (ratioBand.filter_mono nhdsWithin_le_nhds)))).exists
+  obtain ⟨t,⟨sign,hw,hr,hd⟩,ht,sm,margin,excess⟩ :=
+    (h.and (b.and (c.and ((ratioBand.filter_mono nhdsWithin_le_nhds).and regionalSurplus)))).exists
   obtain ⟨pos,lo,hi⟩ := margin ht
   obtain ⟨a1,a2,a3⟩ := sign ht
   rw [← (observer t 35).1] at a1
@@ -79,7 +80,7 @@ theorem combinedSurplus (M : ℝ) (hM : 0 < M) :
   obtain ⟨x,y,z⟩ := hr ht
   obtain ⟨u,v,l⟩ := hd ht
   refine ⟨t,ht,sm,w,focusPathFree t,newbaseline t,fun _ hi => newoutside t hi,
-    pos,by linarith only [pos,lo],lo,hi,a1,a2,a3,?_⟩
+    pos,excess,lo,hi,a1,a2,a3,?_⟩
   filter_upwards [examples] with e he
   exact ⟨he.2,
     detect t M e 34 (by decide) (fun i hi => (w i hi).2.1) x u,

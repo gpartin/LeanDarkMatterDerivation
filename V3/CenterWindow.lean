@@ -57,9 +57,9 @@ theorem neighbourhood (M : ℝ) : ∀ᶠ t in 𝓝 (0:ℝ), 0 < t → region (tr
       · obtain ⟨a,b,c⟩ := allDepths hi
         obtain ⟨x,y,z,l⟩ := quietLayers hi
         filter_upwards [transfers hi,
-          during M hi c34 c35 (by decide) (by decide) a x y,
-          during M hi c35 c36 (by decide) (by decide) b y z,
-          during M hi c36 c37 (by decide) (by decide) c z l] with t u v f j _ ht
+          during M hi (certifiedHistory 34 (by decide)) (certifiedHistory 35 (by decide)) (by decide) (by decide) a x y,
+          during M hi (certifiedHistory 35 (by decide)) (certifiedHistory 36 (by decide)) (by decide) (by decide) b y z,
+          during M hi (certifiedHistory 36 (by decide)) (certifiedHistory 37 (by decide)) (by decide) (by decide) c z l] with t u v f j _ ht
         exact ⟨u ht,v ht,f ht,j ht⟩
       exact Eventually.of_forall fun _ h => False.elim (hi h))
   exact w.mono fun _ a ht i hi => a _ (inc hi (by decide)) hi ht

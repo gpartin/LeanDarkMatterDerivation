@@ -29,15 +29,15 @@ theorem phaseFlow {i : Site} (hi : inside 1 i) :
       let j := x.castLE (by decide : 2 ≤ 5)
       let k := y.castLE (by decide : 2 ≤ 5)
       let l := z.castLE (by decide : 2 ≤ 5)
-      0 < sig w28 w29 j k l ∧ 2 * sig w29 w30 j k l < sig w28 w29 j k l := by
+      0 < sig (dataAt 28) (dataAt 29) j k l ∧ 2 * sig (dataAt 29) (dataAt 30) j k l < sig (dataAt 28) (dataAt 29) j k l := by
     decide +kernel
   have j (k) : (idx i k).val < 2 := Nat.lt_succ_of_le (limit_idx hi k)
-  have u : 0 < sig w28 w29 (idx i 0) (idx i 1) (idx i 2) ∧
-      2 * sig w29 w30 (idx i 0) (idx i 1) (idx i 2) <
-        sig w28 w29 (idx i 0) (idx i 1) (idx i 2) :=
+  have u : 0 < sig (dataAt 28) (dataAt 29) (idx i 0) (idx i 1) (idx i 2) ∧
+      2 * sig (dataAt 29) (dataAt 30) (idx i 0) (idx i 1) (idx i 2) <
+        sig (dataAt 28) (dataAt 29) (idx i 0) (idx i 1) (idx i 2) :=
     a ⟨_,j 0⟩ ⟨_,j 1⟩ ⟨_,j 2⟩
-  rw [newlinkQ c28 c29 (inc hi (by decide)) (inc hi (by decide)),
-      newlinkQ c29 c30 (inc hi (by decide)) (inc hi (by decide))]
+  rw [newlinkQ (certifiedHistory 28 (by decide)) (certifiedHistory 29 (by decide)) (inc hi (by decide)) (inc hi (by decide)),
+      newlinkQ (certifiedHistory 29 (by decide)) (certifiedHistory 30 (by decide)) (inc hi (by decide)) (inc hi (by decide))]
   exact_mod_cast u
 
 theorem continuousFlux (n i) : Continuous (fluxCoeff n i) := by
@@ -80,8 +80,8 @@ theorem silent {i : Site} (hi : inside 1 i) {n r : ℕ} {a : Col}
 theorem quietLayers {i : Site} (hi : inside 1 i) :
     (series 34 0).p i = 0 ∧ (series 35 0).p i = 0 ∧
     (series 36 0).p i = 0 ∧ (series 37 0).p i = 0 :=
-  ⟨silent hi c34 (by decide) (by decide), silent hi c35 (by decide) (by decide),
-   silent hi c36 (by decide) (by decide), silent hi c37 (by decide) (by decide)⟩
+  ⟨silent hi (certifiedHistory 34 (by decide)) (by decide) (by decide), silent hi (certifiedHistory 35 (by decide)) (by decide) (by decide),
+   silent hi (certifiedHistory 36 (by decide)) (by decide) (by decide), silent hi (certifiedHistory 37 (by decide)) (by decide) (by decide)⟩
 
 end Center
 end Delay

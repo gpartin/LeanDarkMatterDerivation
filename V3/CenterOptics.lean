@@ -57,85 +57,11 @@ theorem focusAtZero {n r : ℕ} {a : Col} (w : holds (series (n+1) 0) (n+1) r a)
     attenuation,stepRatio,mul_comm 8 n,pow_mul]
   ring
 
-def focusColumn : ℕ → Col
-  | 0 => w1
-  | 1 => w2
-  | 2 => w3
-  | 3 => w4
-  | 4 => w5
-  | 5 => w6
-  | 6 => w7
-  | 7 => w8
-  | 8 => w9
-  | 9 => w10
-  | 10 => w11
-  | 11 => w12
-  | 12 => w13
-  | 13 => w14
-  | 14 => w15
-  | 15 => w16
-  | 16 => w17
-  | 17 => w18
-  | 18 => w19
-  | 19 => w20
-  | 20 => w21
-  | 21 => w22
-  | 22 => w23
-  | 23 => w24
-  | 24 => w25
-  | 25 => w26
-  | 26 => w27
-  | 27 => w28
-  | 28 => w29
-  | 29 => w30
-  | 30 => w31
-  | 31 => w32
-  | 32 => w33
-  | 33 => w34
-  | 34 => w35
-  | 35 => w36
-  | _ => w37
+def focusColumn (n : ℕ) : Col := dataAt (n + 1)
 
 theorem focusCertified (n : ℕ) (h : n ≤ 36) :
     holds (series (n+1) 0) (n+1) (40-n) (focusColumn n) := by
-  interval_cases n
-  · exact c1
-  · exact c2
-  · exact c3
-  · exact c4
-  · exact c5
-  · exact c6
-  · exact c7
-  · exact c8
-  · exact c9
-  · exact c10
-  · exact c11
-  · exact c12
-  · exact c13
-  · exact c14
-  · exact c15
-  · exact c16
-  · exact c17
-  · exact c18
-  · exact c19
-  · exact c20
-  · exact c21
-  · exact c22
-  · exact c23
-  · exact c24
-  · exact c25
-  · exact c26
-  · exact c27
-  · exact c28
-  · exact c29
-  · exact c30
-  · exact c31
-  · exact c32
-  · exact c33
-  · exact c34
-  · exact c35
-  · exact c36
-  · exact c37
+  exact less (certifiedHistory (n + 1) (by omega)) (by omega)
 
 def focusCode (n : ℕ) (i : CubicSite) : ℤ :=
   let c := focusColumn n;
