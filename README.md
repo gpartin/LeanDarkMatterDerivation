@@ -4,6 +4,22 @@
 
 Can prior Ψ activity make a residual χ dent look like more gravitating matter than the present source accounts for?
 
+## V3 · Regional overestimate and matched optical crossing
+
+For a compact, freely evolving launch from flat χ, the [layer 37 theorem](V3/SURPLUS.md) bounds the static regional estimate between 49,034 and 49,035 times the positive forward energy in the same 19 sites. Both signals vanish in the weak limit. The estimate is negative on the two preceding layers.
+
+The [V3 optical proof](V3/README.md) compares two free histories with identical material fields through layer 3. A prepared finite Maxwell sample acquires extra inward transverse momentum during one crossing at unit amplitude. The sign reverses at amplitude 2. This concerns the projected carrier impulse. The substrate energies are allowed to differ, and an outgoing lensing angle and halo interpretation remain open.
+
+The [downstream persistence proof](V3/PERSISTENCE.md) follows those same histories. The signed difference survives in the first two arrivals at every distance and fades to zero. The leading energy has zero limiting transverse slope. The direction of the slower bulk remains open.
+
+The [wake and delayed pulse proof](V3/SUBSEQUENT.md) separates stored energy from sideways current. One update behind the first pulse, the second polarized sample has an outward reading in both histories. The dent reduces its outward response.
+
+The [three delayed probes](V3/DELAYS.md) reuse the three-axis departure proof. The last contribution at the screen points outward at all three arrivals. The total link reading changes sign between arrivals 7 and 8, even with a two-layer bound on remaining matter.
+
+The [central residual example](V3/CENTER.md) starts with flat axial χ. A different compact Ψ preparation gives a deeper centre than all 26 neighbours at layers 35, 36 and 37. In three separate trials the first-contact readings and final increments are inward. The axial contribution dominates the direct local Ψ term.
+
+V3 has a [separate verification command and dependency map](V3/REUSE.md). It requires the lensing research checkpoint. The V1/V2 build below remains independent of it.
+
 ## V2 · Transverse histories
 
 [LeanPool merged V2](https://github.com/LeanPool/lean-pool/pull/1414) into the existing C19ClockBias project. The [review record](V2_SUBMISSION_REVIEW.md) maps the ten public results and the changes by Vasily Ilin back to this repository.

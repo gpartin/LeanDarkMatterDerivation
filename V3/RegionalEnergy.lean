@@ -1,0 +1,69 @@
+import RegionalCheck
+
+noncomputable section
+namespace DarkMatterReview
+open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedAction
+open Dent Dent.Late Dent.Spatial
+open Dent.Inference.Region (ball gather)
+open DentOptics.Delay.Center Filter Topology
+
+/-- Energy divided by the squared launch amplitude, extended continuously
+at zero. The forward kinetic term uses both live fields. -/
+def cost (t : ℝ) (x y : Slice) (i : Site) : ℝ :=
+  (wt (y.p i - x.p i) + t^2 * wt (y.c i - x.c i))/(2*(1/19:ℝ)^2) +
+    (t^10 * (delta t (x.c i))^6/(4*19^8) +
+     wt (radius t (x.c i))*wt (x.p i)/2 + t^2*wt (x.p i)^2/4) +
+    ∑ d, (c19Weight d/722 * wt (product t x i - product t x (nb i d)) +
+      c19Weight d/2 * t^2 * wt (x.c (nb i d) - x.c i))
+
+theorem cost_eq (t : ℝ) (x y : Slice) (i : Site) :
+    energy (encode t x) (encode t y) i = t^2 * cost t x y i := by
+  have a (j) : area (encode t x) j = (t:ℂ) * product t x j := by
+    simp only [area,encode,product]; ring
+  have b (u v : ℂ) : radius t u - radius t v = ((t^2:ℝ):ℂ) * (u-v) := by
+    simp only [radius]; push_cast; ring
+  rw [energy_split,cost,mul_add,mul_add,Finset.mul_sum]
+  apply congrArg₂ (· + ·)
+  · simp only [encode,b,← mul_sub,wt_scale,density_scale]
+    ring
+  · refine Finset.sum_congr rfl fun d _ => ?_
+    rw [a,a]
+    simp only [encode,b,← mul_sub,wt_scale]
+    ring
+
+def ledger (n : ℕ) (t : ℝ) :=
+  ∑ i ∈ ball, cost t (series n t) (series (n+1) t) i
+
+theorem ledger_eq (t n) : measuredEnergy t n = t^2 * ledger n t := by
+  rw [(observer t n).2,ledger,Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => cost_eq t _ _ i
+
+set_option maxHeartbeats 800000 in
+theorem ledger_cont (n : ℕ) : Continuous (ledger n) := by
+  have p (i) := (newms n i).1
+  have c (i) := (newms n i).2
+  have q (i) := (newms (n+1) i).1
+  have u (i) := (newms (n+1) i).2
+  refine continuous_finsetSum _ fun i _ => ?_
+  simp only [cost,product,radius,delta]
+  fun_prop
+
+/-- At a quiet leading coefficient the material velocity and cross-boundary
+area still contribute. No component is set to zero at nonzero amplitude. -/
+theorem cost_zero (x y : Slice) (i : Site) (e : x.p i = 0) :
+    722 * cost 0 x y i = 361^2 * wt (y.p i) +
+      361 * ∑ d, c19Weight d * wt (x.p (nb i d)) := by
+  have f (z : ℂ) : wt (19*z) = 361 * wt z := by
+    convert wt_scale 19 z using 1
+    norm_num
+  simp only [cost,e,product,radius,Complex.ofReal_zero,zero_pow (by decide : 2 ≠ 0),
+    zero_mul,add_zero,sub_zero,mul_zero,zero_sub,wt,Complex.normSq_neg,Complex.normSq_zero]
+  unfold wt at f
+  simp only [f,Finset.mul_sum]
+  rw [mul_add]
+  apply congrArg₂ (· + ·)
+  · ring
+  · rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun d _ => by ring
+
+end DarkMatterReview
