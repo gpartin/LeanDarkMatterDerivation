@@ -135,6 +135,18 @@ run_cmd do
     "LeanDarkMatterDerivation.PlaneScale",
     "LeanDarkMatterDerivation.PlaneNumbers",
     "LeanDarkMatterDerivation.PlaneResult",
+    "LeanDarkMatterDerivation.WakeBalance",
+    "LeanDarkMatterDerivation.WakeCoeff",
+    "LeanDarkMatterDerivation.WakeCriterion",
+    "LeanDarkMatterDerivation.WakeCut",
+    "LeanDarkMatterDerivation.WakeInput",
+    "LeanDarkMatterDerivation.WakeMotion",
+    "LeanDarkMatterDerivation.WakeResult",
+    "LeanDarkMatterDerivation.WakeScale",
+    "LeanDarkMatterDerivation.WakeSource",
+    "LeanDarkMatterDerivation.WakeSupport",
+    "LeanDarkMatterDerivation.WakeValues",
+    "LeanDarkMatterDerivation.WakeWitness",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -352,3 +364,38 @@ run_cmd do
 #print axioms Dent.Ring.Plane.bounds
 #print axioms Dent.Ring.Plane.remainder
 #print axioms Dent.Ring.Plane.plane_test
+#print axioms Dent.WakeTest.split_current
+#print axioms Dent.WakeTest.gain_iff
+#print axioms Dent.WakeTest.response
+#print axioms Dent.WakeTest.sign_rule
+#print axioms Dent.WakeTest.pair_threshold
+#print axioms Dent.WakeTest.gone
+#print axioms Dent.WakeTest.same_probe
+#print axioms Dent.WakeTest.prepared
+#print axioms Dent.WakeTest.free_launch
+#print axioms Dent.WakeTest.zeroP
+#print axioms Dent.WakeTest.advanced_ok
+#print axioms Dent.WakeTest.finite_cut
+#print axioms Dent.WakeTest.condition
+#print axioms Dent.WakeTest.small_next
+#print axioms Dent.WakeTest.internal_zero
+#print axioms Dent.WakeTest.gain
+#print axioms Dent.WakeTest.blank
+#print axioms Dent.WakeTest.residual
+#print axioms Dent.WakeTest.matched
+#print axioms Dent.WakeTest.identical
+#print axioms Dent.WakeTest.late_scale
+#print axioms Dent.WakeTest.departure
+#print axioms Dent.WakeTest.one_inside
+#print axioms Dent.WakeTest.ledger
+#print axioms Dent.WakeTest.dented
+#print axioms Dent.WakeTest.control
+#print axioms Dent.WakeTest.generated
+#print axioms Dent.WakeTest.at_release
+#print axioms Dent.WakeTest.same_start
+#print axioms Dent.WakeTest.phase_test
+#print axioms Dent.WakeTest.isolation
+#print axioms Dent.WakeTest.link
+#print axioms Dent.WakeTest.history_departure
+#print axioms Dent.WakeTest.release_pair
+#print axioms Dent.WakeTest.witness

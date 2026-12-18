@@ -14,7 +14,11 @@ Two of the five required deductions are complete. The other three have separate 
 | 2. Propagation | Complete. The response can spread into a fixed 19-site region while the larger sum cancels. | None |
 | 3. Memory | Partial. A periodic current sustains a dent. A finite ring carries current on two layers. | Establish persistent support on the localized history used for 4 and 5. |
 | 4. Energy excess | Partial. A separate aligned launch shows a 9–10% excess. The circulating ring undercounts at the first reading. | Show an excess against the actual local energy on the moving history. |
-| 5. Motion | Open. The central bond shows a positive excess on layer 4. Across the entire plane the circulating case transfers less inward on layers 3 and 4, and cumulatively through layer 4. | Show sustained extra inward response with an isolated, matched probe. |
+| 5. Motion | Partial. The departing V1 pulse gives a net inward probe gain over a source-free control. Across the whole ring plane, circulation gives less inward transfer than a standing source through layer 4. | Show sustained extra inward response with an isolated, matched probe. |
+
+[Residual dent and material probe](RESIDUAL_PROBE.md) · [Combined theorem](LeanDarkMatterDerivation/WakeWitness.lean)
+
+For identical probe launch data the V1 pulse leaves a lower χ magnitude at the vacated site. Probe phase charge on the dent side increases by between 0.000025259 and 0.000025261 relative to a source-free control. This includes the initial outward signal, all crossing bonds and live backreaction. Matched probes at release give the same net sign. The initial source quadrature is prepared for departure. Zero carrier amplitude at release does not imply zero carrier kinetic energy. The next question for this history is whether the gain persists after the initial response when the full source energy and any returning carrier are included. Keep the original regional cost test on the same history. The source-free control alone cannot demonstrate excess over ordinary gravity.
 
 The four-site ring breaks the previous flat cancellation off axis. Source Ψ stays exactly zero on axis throughout the full history. Reversing the circulation leaves the axial measurement unchanged for all times. The [return proof](RING_RETURN.md) distinguishes the two preparations on layer 4 through the mixed area term. The [whole-plane proof](RING_PLANE.md) finds that the other bonds more than cancel the axial difference. The cumulative deficit is between 3.51 and 3.53 × 10⁻¹⁸. To establish a later excess on this history, the net inward differential across the complete cut must first make up this deficit. Account for possible off-axis carrier overlap and require the regional energy comparison on that same history. Keep the V1 decoder's calibration limits explicit.
 
@@ -76,7 +80,7 @@ The layer-3 clock reconstruction uses samples through layer 4. The middle row es
 
 [`reported` and `patch_excess`](LeanDarkMatterDerivation/PatchTest.lean) transfer the calculation to local material readings and a nonzero interval. For every sufficiently small positive s, the 19-site estimate exceeds the positive energy increase by **more than 9% and less than 10%** for q = 5. The opposite preparation gives identical readings and a higher energy cost than the estimate. Including the next ring cancels the estimate exactly. This is a single-epoch result. The local records suffice algebraically. Delivering and synchronizing them across the region is a separate physical question.
 
-### 5 · Inward motion — aligned probe immobile, nonaligned initial transfer proved
+### 5 · Inward motion — initial transfer proved in the sheet and residual pulse tests
 
 [`frozen_moment`](LeanDarkMatterDerivation/PatchTest.lean) proves every fixed spatially weighted sum of aligned Ψ phase charge stays constant for every update. Choosing a distance weighting cannot reveal inward motion of this quantity. The result leaves energy transport and nonaligned probes undecided.
 
