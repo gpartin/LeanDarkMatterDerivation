@@ -1,8 +1,10 @@
 /- Copyright (c) 2026 Greg D. Partin. Released under the MIT license. -/
 import LeanDarkMatterDerivation.CostData
+import LeanDarkMatterDerivation.TransverseEnergy
 
 noncomputable section
 namespace Dent.WakeTest.Budget
+open Dent.Dynamic (powerAt onsiteEnergy siteKinetic)
 open Dent.Ring.Return
 open Dent.Sheets hiding field
 open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedAction
@@ -17,11 +19,10 @@ open LeanEinstein.Stage2
 open scoped LeanEinstein.Stage2
 
 
-theorem transverse (x y : Duo) i :
+/-- Exact native energy in terms of the shared transverse observables. -/
+theorem transverse_energy (x y : Duo) i :
     nativeEnergy (fields x) (fields y) i =
-      (wt (y.p i-x.p i) + wt (y.u i-x.u i) + wt (y.c i-x.c i))/(2*(1/19:ℝ)^2) +
-      ((wt (x.c i)-361)^6/(4*19^8) + wt (x.c i)*(wt (x.p i)+wt (x.u i))/2 +
-        (wt (x.p i)+wt (x.u i))^2/4) +
+      siteKinetic x y i + onsiteEnergy (wt (x.c i)) (powerAt x i) +
       ∑ j, c19Weight j * ((wt (area (row x) i - area (row x) (nb i j)) +
         wt (area (probe x) i - area (probe x) (nb i j)))/722 +
         wt (x.c (nb i j)-x.c i)/2) := by
@@ -34,10 +35,22 @@ theorem transverse (x y : Duo) i :
         wt (a*p-b*q)+wt (a*u-b*v) := by
     simp [density,difference,cz,xy,wedge,wt,Fin.sum_univ_succ,sub_eq_add_neg,add_comm]
   simp only [nativeEnergy,fields,pd,cd,Stage1.onsite,den_c,den_xy,
-    V37Substrate.radialWell,Stage1.bond,wd,V37Substrate.chi0,area,row,probe,nb]
+    V37Substrate.radialWell,Stage1.bond,wd,V37Substrate.chi0,area,row,probe,nb,
+    siteKinetic,onsiteEnergy,powerAt,h]
   congr 1
   · ring
   · apply Finset.sum_congr rfl;intro j _;ring
+
+/-- Expanded form for the integer certificate and the earlier comparison proofs. -/
+theorem transverse (x y : Duo) i :
+    nativeEnergy (fields x) (fields y) i =
+      (wt (y.p i-x.p i) + wt (y.u i-x.u i) + wt (y.c i-x.c i))/(2*(1/19:ℝ)^2) +
+      ((wt (x.c i)-361)^6/(4*19^8) + wt (x.c i)*(wt (x.p i)+wt (x.u i))/2 +
+        (wt (x.p i)+wt (x.u i))^2/4) +
+      ∑ j, c19Weight j * ((wt (area (row x) i - area (row x) (nb i j)) +
+        wt (area (probe x) i - area (probe x) (nb i j)))/722 +
+        wt (x.c (nb i j)-x.c i)/2) := by
+  exact transverse_energy x y i
 
 theorem norm_enc {m : ℤ} {g : G} {z : ℂ} (a : g.val = m*z) :
     (g.mag:ℝ) = (m:ℝ)^2*wt z := by

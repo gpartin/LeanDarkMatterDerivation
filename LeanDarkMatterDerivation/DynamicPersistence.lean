@@ -3,17 +3,8 @@ import LeanDarkMatterDerivation.DynamicFinite
 
 noncomputable section
 namespace Dent.Dynamic
-open Dent.Sheets Dent.Rows
-open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedAction
-open scoped BigOperators ComplexConjugate Topology
-open Complex (I)
-open Dent.Compact (EqualAt clip tick_eq inward)
-open Dent.Late (inside inc outer)
-open LeanEinstein.Stage2 (nativeEnergy)
-open Dent.WakeTest.Scale (beat loading drive live)
-open Dent.WakeTest.Budget (measure)
-
-open Dent.Compact (enclosure mem_box quiet)
+open Dent.Compact (EqualAt enclosure mem_box quiet)
+open Dent.Late (inside inc)
 
 def pool (k a b n) := sumAt (k+n+1) (reserve (whole k a b) n)
 def amount (k a b n) := sumAt (k+n) (powerAt (whole k a b n))

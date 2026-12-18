@@ -41,17 +41,16 @@ theorem reconstruct {w} (a : calibrated w) (n : ℕ) : recover (logOf w) n = (w 
 def account (r : ℕ → Record) (t : ℕ → Site → ℝ) (n : ℕ) (i : Site) :=
   let c := recover r n
   let k := kineticData (r n) (r (n+1)) (t n) i
-  let p := (r n).power i
   (k + wt (recover r (n+1) i - c i))/(2*h^2) +
-    ((wt (c i)-361)^6/(4*19^8) + wt (c i)*p/2 + p^2/4) +
+    onsiteEnergy (wt (c i)) ((r n).power i) +
     ∑ j, c19Weight j * (areaData (r n) c i j/722 + wt (c (nb i j)-c i)/2)
 
 theorem audit {w} (a : calibrated w) (n i) :
     account (logOf w) (fun j => beat (w j) (w (j+1))) n i =
       nativeEnergy (fields (w n)) (fields (w (n+1))) i := by
-  rw [WakeTest.Budget.transverse]
+  rw [WakeTest.Budget.transverse_energy]
   simp only [account,reconstruct a]
-  simp only [logOf,kinetic_ok,area_ok,h]
+  simp only [logOf,kinetic_ok,area_ok,siteKinetic]
   rfl
 
 def current (r : ℕ → Record) (n : ℕ) (i : Site) (j : C19Neighbor) :=

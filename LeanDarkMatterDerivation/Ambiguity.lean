@@ -34,7 +34,11 @@ theorem same_record (b : ℝ) :
   have neg (x : ℂ) : wt (-x) = wt x := by simp [wt]
   have q (i) : (earlier (-b)).p i = -(earlier b).p i := Complex.ofReal_neg _
   have u : (earlier (-b)).u = (earlier b).u := rfl
-  simp only [Budget.measure,q,u,← neg_add, mul_neg,show ∀ x y : ℂ, -x - -y = -(x-y) from fun x y => by ring,neg]
+  have power : Dynamic.powerAt (earlier (-b)) = Dynamic.powerAt (earlier b) := by
+    funext i
+    simp only [Dynamic.powerAt, q, u, neg]
+  simp only [Budget.measure, power, q, u, ← neg_add, mul_neg,
+    show ∀ x y : ℂ, -x - -y = -(x-y) from fun x y => by ring, neg]
 
 theorem twin_p (b : ℝ) : (later b).p R = 1 - b - 1/361 := by
   simp only [later,tick,left,ap,area_flat,show (present 1).u R = 0 from quiet.1]

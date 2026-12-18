@@ -174,6 +174,7 @@ run_cmd do
     "LeanDarkMatterDerivation.Ambiguity",
     "LeanDarkMatterDerivation.LiveResult",
     "LeanDarkMatterDerivation.TimeRecord",
+    "LeanDarkMatterDerivation.TransverseEnergy",
     "LeanDarkMatterDerivation.CalibrationVerdict",
     "LeanDarkMatterDerivation.RowGeometry",
     "LeanDarkMatterDerivation.RowLaw",
@@ -624,6 +625,11 @@ run_cmd do
 #print axioms Dent.Dynamic.paid
 #print axioms Dent.Dynamic.space
 #print axioms Dent.Dynamic.local_balance
+#print axioms Dent.WakeTest.Budget.transverse_energy
+#print axioms Dent.Dynamic.partition
+#print axioms Dent.Dynamic.zero_transfer_of_equal_power
+#print axioms Dent.Dynamic.zero_edge_of_zero_material
+#print axioms Dent.Dynamic.zero_transfer
 #print axioms Dent.Dynamic.zero_edge
 #print axioms Dent.Dynamic.support
 #print axioms Dent.Dynamic.instant
@@ -646,3 +652,25 @@ run_cmd do
 #print axioms Dent.Dynamic.material
 #print axioms Dent.Dynamic.shortfall
 #print axioms Dent.Dynamic.verdict
+
+-- Regression checks for the two weaker boundary hypotheses from LeanPool #1414.
+section
+open Dent
+
+-- A sign change preserves power even when the fields differ.
+example (A : Finset Site) (f : Dent.Field)
+    (a : ∀ i ∈ A, ∀ j, nb i j ∉ A → f i = -f (nb i j)) :
+    ∑ i ∈ A, Dynamic.transfer f i = 0 := by
+  apply Dynamic.zero_transfer_of_equal_power
+  intro i hi j hj
+  rw [a i hi j hj]
+  simp [wt]
+
+-- The material rows can vanish without requiring a flat substrate.
+example (A : Finset Site) (c : Dent.Field) :
+    ∑ i ∈ A, Dynamic.edge ⟨fun _ => 0, fun _ => 0, c⟩ i = 0 := by
+  apply Dynamic.zero_edge_of_zero_material
+  intro i _ j _
+  exact ⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
+
+end

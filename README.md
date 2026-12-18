@@ -1,14 +1,24 @@
-# V1 · Local clock inference in a freely evolving C19 lattice
+# C19 clock inference and finite-region bounds
 
-**Paper 45 v40.5 / FlatV37 · December 17, 2026 · Local clock inference**
+**Paper 45 v40.5 / FlatV37 · V1 and V2**
 
 Can prior Ψ activity make a residual χ dent look like more gravitating matter than the present source accounts for?
 
-## What Lean establishes
+## V2 · Transverse histories
+
+[LeanPool merged V2](https://github.com/LeanPool/lean-pool/pull/1414) into the existing C19ClockBias project. The [review record](V2_SUBMISSION_REVIEW.md) maps the ten public results and the changes by Vasily Ilin back to this repository.
+
+Three consecutive material intensities and two coherent sum intensities determine the instantaneous radial source. The energy reconstruction uses spatial interference measurements and temporal beats. It starts with the live χ component equal to 19 everywhere on the first two layers. The material amplitudes can vary, and both fields evolve freely thereafter.
+
+Two preparations give identical source readings but opposite total errors in every origin-centered box of radius at least one at the sampled step. For compact initial data, the signed error over the full growing region cannot remain above a fixed positive threshold forever. A finite surplus is possible. Sustained extra gravitational attraction remains open.
+
+[Dynamic measurement and bounds](DYNAMIC_INFERENCE.md) · [V2 proof stages](V2_STAGES.md) · [Equations and pins](FOUNDATIONS.md)
+
+## V1 · Aligned histories
 
 For one prepared family on the gravity derivation's populated background, the ordinary static clock estimator returns **more than twice the independently measured local energy increase**. Reversing the phase perturbation produces exactly the same clock readings with a larger energy increase than the estimate. The same dent can mislead in either direction.
 
-The positive central estimate is exactly balanced by negative estimates on the 18 neighbors. At any fixed finite layer the disturbance has zero extra asymptotic 1/r coefficient. This example establishes a transient local inference bias under a specified measurement rule. It supplies no net distant mass or galaxy halo.
+At release, the inferred central source and the inferred sources on the 18 neighboring sites sum to zero. The central error relative to actual energy is a different quantity. At any fixed finite layer the disturbance has zero extra asymptotic 1/r coefficient. This example establishes a transient local inference bias under a specified measurement rule. It supplies no net distant mass or galaxy halo.
 
 A local material wave gives the observer two readings of the gravity library's normalized χ magnitude. Four consecutive Ψ intensities and three squared changes suffice. The proof assumes the observer can record those quantities in native units. It establishes what the record determines, without constructing a separate device to acquire or store it.
 

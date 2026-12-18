@@ -1,6 +1,6 @@
 # V2 · Changing backgrounds and finite sources
 
-**Local verification passed.** The shared-workspace command `python -X utf8 verify.py --packages=.lake/package-overrides.json` built the project and audited 209 modules. All 28 named dynamic dependency reports use only the standard Lean foundations. [LeanPool readiness review](V2_SUBMISSION_REVIEW.md)
+[Merged LeanPool results and local verification](V2_SUBMISSION_REVIEW.md) · [Governing equations](FOUNDATIONS.md)
 
 ## Design review
 
@@ -40,11 +40,13 @@ Q − H  = F(x,y) − F(y,z) + B − R.
 
 R is nonnegative. F is signed, can be obtained from the same material records, and measures a change in wave amplitude. It is not a separate store of energy. B accounts for the allocation of bonds across the measurement boundary. A local surplus can come from either term. No separate conservation of the discrete forward-interval energy is needed.
 
-For a compact initial patch [DynamicFinite](LeanDarkMatterDerivation/DynamicFinite.lean) proves finite propagation for both complex material components and χ. Take a fixed box containing the full domain of influence with a quiet outer layer throughout the chosen interval. All internal oriented terms pair off. The crossing terms vanish at that outer boundary. After summing over the box and every sample of the interval,
+For a compact initial patch [DynamicFinite](LeanDarkMatterDerivation/DynamicFinite.lean) proves finite propagation for both complex material components and χ. For initial support in an origin-centered cube of radius k and a window of N readings, use a fixed origin-centered box of radius at least k + N + 1. It includes the full domain of influence and a quiet outer rim throughout the window. All internal oriented terms pair off. The crossing terms vanish at that outer boundary. After summing over the box and every sample of the interval,
 
 ```text
 Σ(Q − H) > 0    iff    Σ_space F_start − Σ_space F_end > Σ R.
 ```
+
+The boundary lemmas in [DynamicLedger](LeanDarkMatterDerivation/DynamicLedger.lean) require less than a quiet rim. For a single complex field, equal squared magnitudes at the ends of every outgoing bond suffice for the signed intensity transfer to vanish. Their phases may differ. For B, it suffices that both material components vanish at both ends of each outgoing bond. This places no restriction on χ there. The free propagation argument supplies these conditions for the chosen box. Neither result removes the substrate spring energy from R.
 
 An equal or larger ending F excludes a positive accumulated surplus. The restriction to a complete box matters. A smaller aperture can have a nonzero boundary contribution. The result covers any finite duration without evaluating the intermediate trajectory.
 
@@ -62,7 +64,7 @@ Thus for **every** finite initial patch in this sector, every positive threshold
 
 [DynamicPulse](LeanDarkMatterDerivation/DynamicPulse.lean) supplies a separate analytic control. Start with flat χ on both layers, a unit Ψ pulse at the center on the current layer and no second material component. Choose the older Ψ by reversing the centered step so the following amplitude is t times the pulse. This fixes the launch velocity. There is no intervention after launch.
 
-The inferred radial source is the same at every site in the two preparations, with 409 at the center and zero elsewhere. In any centered box of half-width at least one, including all the initially affected bonds, Lean proves
+The inferred radial source is the same at every site in the two preparations, with 409 at the center and zero elsewhere. In every origin-centered box of half-width at least one, including all the initially affected bonds, Lean proves
 
 ```text
 Σ(Q − H) = 409/2 − (361/2)(t−1)² − 409²/(2·361²) − 1/4.
@@ -77,7 +79,7 @@ The identical loading can lie on either side of the full energy even with every 
 
 ## Same-history test with the isolated probe
 
-The [observer proof](LeanDarkMatterDerivation/DynamicObserver.lean) starts with two calibrated flat χ layers. At each subsequent layer material intensities and two quadratures of neighboring interference recover the complex χ response by induction. At a sensor with zero carrier the material coherence determines the signed probe flux, including every crossing edge. One additional temporal sum intensity recovers the kinetic term for the independent [energy ledger](LeanDarkMatterDerivation/TimeRecord.lean). These are exact reconstruction statements under the specified sample access. They do not supply a physical instrument, timing standard or ruler.
+The [observer proof](LeanDarkMatterDerivation/DynamicObserver.lean) assumes free evolution with the live χ component c = 19 at every site on the first two layers. The material amplitudes may vary across both layers. At each subsequent layer material intensities and two quadratures of neighboring interference recover the complex χ response by induction. At a sensor with zero carrier the material coherence determines the signed probe flux, including every crossing edge. One additional temporal sum intensity recovers the kinetic term for the independent [energy ledger](LeanDarkMatterDerivation/TimeRecord.lean). These are exact reconstruction statements under the specified sample access. They do not supply a physical instrument, timing standard or ruler.
 
 The [same reloading configuration](RELOADING.md) gives a positive four-reading sum of inward phase transfer. At original layer 4, the first of the two later inward readings, the [live estimate](LeanDarkMatterDerivation/DynamicCompare.lean) **undercounts** the forward-interval energy on both the prior-loaded history and the matched fresh history. The comparison uses both row classes on both source sheets. [DynamicTest](LeanDarkMatterDerivation/DynamicTest.lean) proves the bound from positive energy terms and exact field coefficients. No deposited energy or outward probe reading is omitted.
 

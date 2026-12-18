@@ -3,17 +3,9 @@ import LeanDarkMatterDerivation.ReloadVerdict
 
 noncomputable section
 namespace Dent.Dynamic
-open Dent.Sheets Dent.Rows
-open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedAction
-open scoped BigOperators ComplexConjugate Topology
-open Complex (I)
-open Dent.Compact (EqualAt clip tick_eq inward)
-open Dent.Late (inside inc outer)
-open LeanEinstein.Stage2 (nativeEnergy)
-open Dent.WakeTest.Scale (beat loading drive live)
-open Dent.WakeTest.Budget (measure)
+open Dent.Sheets
+open Dent.WakeTest.Scale (beat loading drive)
 
-def powerAt (y : Duo) (i : Site) := wt (y.p i) + wt (y.u i)
 def dot (x y : Duo) (i : Site) :=
   (star (y.p i)*x.p i).re + (star (y.u i)*x.u i).re
 

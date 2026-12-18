@@ -1,8 +1,10 @@
 /- Copyright (c) 2026 Greg D. Partin. Released under the MIT license. -/
 import LeanDarkMatterDerivation.StageThree
+import LeanDarkMatterDerivation.TransverseEnergy
 
 noncomputable section
 namespace Dent.WakeTest.Budget
+open Dent.Dynamic (powerAt)
 open Dent.Ring.Return
 open Dent.Sheets hiding field
 open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedAction
@@ -20,12 +22,15 @@ open scoped LeanEinstein.Stage2
 /-- Intensity and two quadratures of interference on each directed bond.
 The readout knows neither the later χ values nor the inferred source. -/
 structure Record where
+  /-- Local material intensity. -/
   power : Site → ℝ
+  /-- Intensity of the sum of the two endpoint samples. -/
   sumPower : Site → C19Neighbor → ℝ
+  /-- Intensity after a negative quarter turn of the neighboring sample. -/
   quarter : Site → C19Neighbor → ℝ
 
 def measure (x : Duo) : Record :=
-  ⟨fun i => wt (x.p i) + wt (x.u i),
+  ⟨powerAt x,
    fun i j => wt (x.p i + x.p (nb i j)) + wt (x.u i + x.u (nb i j)),
    fun i j => wt (x.p i - I*x.p (nb i j)) + wt (x.u i - I*x.u (nb i j))⟩
 
@@ -36,7 +41,7 @@ def coherence (r : Record) (i : Site) (j : C19Neighbor) : ℂ :=
 theorem interference (x i j) :
     coherence (measure x) i j = star (x.p i)*x.p (nb i j) + star (x.u i)*x.u (nb i j) := by
   apply Complex.ext <;>
-    simp [coherence,measure,wt,Complex.normSq_apply,Complex.mul_re,Complex.mul_im] <;> ring
+    simp [coherence,measure,powerAt,wt,Complex.normSq_apply,Complex.mul_re,Complex.mul_im] <;> ring
 
 def reactionFrom (r : Record) (c : Field) (i : Site) :=
   -((r.power i + 3*(wt (c i)-361)^5/19^8 : ℝ):ℂ)*c i -
@@ -46,7 +51,7 @@ def reactionFrom (r : Record) (c : Field) (i : Site) :=
 theorem from_power (x i) : reactionFrom (measure x) x.c i = reaction x i := by
   simp only [reactionFrom,reaction,ac,mean_lap,interference,area,probe,row]
   have q (z : ℂ) : (wt z:ℂ) = star z*z := (Sheets.sq _).symm
-  simp only [measure];push_cast
+  simp only [measure,powerAt];push_cast
   simp only [q]
   have t (g : Field) :
       (∑ j, (c19Weight j:ℂ)*(star (g i)*g (nb i j))*x.c (nb i j)) =

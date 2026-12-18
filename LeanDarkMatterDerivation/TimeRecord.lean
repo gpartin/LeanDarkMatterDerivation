@@ -3,6 +3,7 @@ import LeanDarkMatterDerivation.LiveResult
 
 noncomputable section
 namespace Dent.WakeTest.Scale
+open Dent.Dynamic (powerAt onsiteEnergy siteKinetic)
 open Dent.Ring.Return
 open Dent.Sheets hiding field
 open LeanEinstein LeanEinstein.V37Substrate Stage1Native Stage1Native.SharedAction
@@ -25,7 +26,7 @@ def kineticData (r s : Budget.Record) (b : Site → ℝ) (i : Site) :=
 theorem kinetic_ok (x y i) :
     kineticData (Budget.measure x) (Budget.measure y) (beat x y) i =
       wt (y.p i - x.p i) + wt (y.u i - x.u i) := by
-  simp [kineticData,Budget.measure,beat,wt,Complex.normSq_apply]
+  simp [kineticData,Budget.measure,powerAt,beat,wt,Complex.normSq_apply]
   ring
 
 def areaData (r : Budget.Record) (c : Field) (i : Site) (j : C19Neighbor) :=
@@ -42,15 +43,14 @@ theorem area_ok (x i j) :
       wt (area (row x) i - area (row x) (nb i j)) +
       wt (area (probe x) i - area (probe x) (nb i j)) := by
   rw [areaData,interference,mul_add,Complex.add_re]
-  simp only [area,row,probe,cross,Budget.measure]
+  simp only [area,row,probe,cross,Budget.measure,powerAt]
   ring
 
 def energyData (a : ℕ → Budget.Record) (b : ℕ → Site → ℝ) (n : ℕ) (i : Site) :=
   let c := traceC a n
   let k := kineticData (a n) (a (n+1)) (b n) i
-  let p := (a n).power i
   (k + wt (traceC a (n+1) i - c i))/(2*h^2) +
-    ((wt (c i)-361)^6/(4*19^8) + wt (c i)*p/2 + p^2/4) +
+    onsiteEnergy (wt (c i)) ((a n).power i) +
     ∑ j, c19Weight j * (areaData (a n) c i j/722 + wt (c (nb i j)-c i)/2)
 
 def beats (s n) := beat (field s n) (field s (n+1))
@@ -58,8 +58,8 @@ def beats (s n) := beat (field s n) (field s (n+1))
 theorem energy_ok (s n i) :
     energyData (data s) (beats s) n i =
     nativeEnergy (fields (field s n)) (fields (field s (n+1))) i := by
-  rw [Budget.transverse]
-  simp only [energyData,exact_trace,beats,data,kinetic_ok,area_ok,h]
+  rw [Budget.transverse_energy]
+  simp only [energyData,exact_trace,beats,data,kinetic_ok,area_ok,siteKinetic]
   rfl
 
 def measuredEnergy (n) := ∑ i ∈ ball,

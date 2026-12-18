@@ -49,11 +49,12 @@ def whole (k : ℕ) (a b : Duo) := history (clip k a) (clip k b)
 
 theorem rim (k a b n r) (hr : k+n+2 ≤ r) :
     ∑ i ∈ enclosure r, edge (whole k a b (n+1)) i = 0 := by
-  apply zero_edge
+  apply zero_edge_of_zero_material
   intro i _ j hj
   have t : ¬inside r (nb i j) := fun h => hj ((mem_box _ _).mpr h)
-  exact ⟨support k a b (n+1) (fun v => t (inc (outer v j) (by omega))),
-    support k a b (n+1) (fun v => t (inc v (by omega)))⟩
+  have l := support k a b (n+1) (i := i) (fun v => t (inc (outer v j) (by omega)))
+  have u := support k a b (n+1) (i := nb i j) (fun v => t (inc v (by omega)))
+  exact ⟨⟨l.1, l.2.1⟩, ⟨u.1, u.2.1⟩⟩
 
 def sumAt (r : ℕ) (f : Site → ℝ) := ∑ i ∈ enclosure r, f i
 theorem instant (k a b n r) (hr : k+n+2 ≤ r) :
