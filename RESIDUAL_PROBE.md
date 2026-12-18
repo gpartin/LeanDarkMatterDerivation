@@ -65,6 +65,10 @@ The control in each case has no source. It begins with one unit of probe phase c
 
 [WakeBalance](LeanDarkMatterDerivation/WakeBalance.lean) reuses the V2 internal-bond pairing and the local two-layer continuity equation. The inner patch contains every contributing site with x ≥ 0 in this window. Internal transfers cancel. The gain across the cut equals the change in the sum of Im(conj(uⁿ) uⁿ⁺¹) on that side. [WakeValues](LeanDarkMatterDerivation/WakeValues.lean) and [WakeScale](LeanDarkMatterDerivation/WakeScale.lean) clear the denominators and check the bounds by exact kernel reduction. The total compares layers (1,2) with (3,4) in the two flat launches.
 
+## Return of the carrier
+
+The [Stage 3 follow-up](COLLECTIVE_MEMORY.md) checks the identical initial probe history. The layer-2 zero is followed by a large layer-3 rebound. The dent survives after accounting for the direct carrier increment at layer 4. The probe transfer above therefore includes a history with appreciable returning source activity.
+
 ## Scope and reproduction
 
 This answers a different question from the [ring comparison](RING_PLANE.md), which varies circulation while keeping a source present in both cases. Here the control removes the source. The result does not establish an excess over the ordinary source's gravitational effect. It does not demonstrate sustained motion, a bound halo, an internally calibrated acceleration or a continuum law. The cut and layer labels are lattice diagnostics. A transfer of signed phase charge is distinct from translation of a localized object.

@@ -2,23 +2,51 @@
 
 [Signed V1 results](STAGES.md) · [V1 limitations](V1_REVIEW.md) · [Fixed equations, hashes and pins](FOUNDATIONS.md)
 
-## Current status
+## Active V2 plan · collective memory
 
-[Circulating source and isolated probe](RING.md) · [Combined ring theorem](LeanDarkMatterDerivation/RingResult.lean)
+The question is whether past matter motion can leave an extended χ depression that makes an observer infer extra gravitating matter today. Start with distributed energy, then study clumping and repeated loading. The goal is a possible history under the [locked action](FOUNDATIONS.md). No reconstruction of our specific cosmological history, simulation or fitted expansion rate is required.
 
-Two of the five required deductions are complete. The other three have separate results. For a positive V2 result, one free history must meet all three together.
+| Stage | Required deduction and failure test |
+|---|---|
+| C1. Recovery versus scale | **Proved for flat cubic depressions released from rest.** For depths up to one, a single site recovers halfway in three updates. Every wider cube still has over half its deficit then. Each added layer delays the boundary signal by one update. At fixed depth the central half-time eventually becomes independent of width. For broad shallow depressions it scales as inverse depth squared. [Proof and bounds](RECOVERY_SCALE.md) |
+| C2. Redistribution and memory | **Finite return proved.** A distributed carrier concentrates from its prepared older layer. Net incoming phase current and radial loading at the center are positive, zero and positive on layers 1–3. The dent deepens across the gap and through the return. This establishes one recurrence. The node was arranged in the initial velocity. Long-lived clumping and a cleared source region have not been established. |
+| C3. Exterior profile | **Two-sided slab result proved.** The clock contrast falls with distance beyond both source sheets for each row class at three readings. At the first of these the exterior is carrier-free. The later carrier can spread. All signed crossings per transverse period enter the surface estimate. The full outer rim of a finite clump remains outside this result. |
+| C4. Independent controls | **Matching and isolation proved. Ordinary calibration fails.** The histories match both components of Ψ on two consecutive layers in the measurement domain. The probe sees the effect of different χ histories without direct source contact. The fresh control has positive energy and a net outward phase transfer. A nonnegative multiplier of that total cannot recover the control energy. |
+| C5. Joint observable | **Additional net inward transfer proved. Sustained excess fails the tested conversion.** After an initial outward reading the isolated probe registers two inward readings. Their sum more than cancels the reversal. The complete weak static estimate is below 169 at the first inward reading, while native energy is at least 220 in the same cell. This excludes a joint excess on both readings under that conversion. |
+
+[Reloading proof, assumptions and interpretation](RELOADING.md) · [Joint theorem](LeanDarkMatterDerivation/ReloadVerdict.lean)
+
+## Dynamic measurement and persistence review
+
+[Derivation and sign checks](DYNAMIC_INFERENCE.md) · [Lean result](LeanDarkMatterDerivation/DynamicVerdict.lean) · [LeanPool scope](V2_SUBMISSION_REVIEW.md)
+
+1. **Observer.** Three Ψ intensities and two consecutive sum intensities determine the radial response Q on a changing χ background. With calibrated starting layers and spatial quadratures the observer also reconstructs the probe flux and an independent energy ledger. This establishes the readout subject to sample access. Q fails as a universal gravitational mass calibration.
+2. **Apparent surplus.** A compact control has a positive total Q minus energy at one reading, even including its complete rim. Changing the initial velocity reverses the inference error at identical Q. On the actual reloading history both Q and the old static conversion undercount the energy at the first inward reading. The fresh control also fails to report its energy using Q.
+3. **Persistence.** The exact whole-region sum for any finite launch in this transverse sector separates the temporal endpoints, boundary and nonnegative costs. Equal endpoint terms exclude accumulated surplus. Even without recurrence, the total excess cannot stay above any fixed positive floor for all future readings. This result permits a finite-duration effect. It does not prove a persistent finite halo.
+
+**Remaining physical test.** Use an independently calibrated material acceleration measurement on an ordinary finite source and its prior-loaded counterpart. The same finite history must show a sustained surplus and independent motion over the declared interval. Resolve the outer rim, carrier spreading, probe self-response and time delay. Do not use either a transient Q surplus elsewhere or the C1 released-from-rest lifetime to fill this gap.
+
+## Earlier V2 tests and reusable proofs
+
+[Stage 3 return analysis](COLLECTIVE_MEMORY.md) · [Combined theorem](LeanDarkMatterDerivation/StageThree.lean)
+
+Stages 1–3 pass in the finite sense below. The [calibration review](V2_CALIBRATION.md) and [joint Lean result](LeanDarkMatterDerivation/CalibrationVerdict.lean) rule out the rebound launch as a positive V2 witness at the three planned readings. The subsequent [separated rows test](SEPARATED_ROWS.md) removes direct contact but finds exactly zero additional inward transfer over a matched standing source. A positive V2 result still requires memory, excess and motion together on one history.
 
 | Deduction | Verified so far | What remains for V2 |
 |---|---|---|
 | 1. Boundary | Complete. All internal bonds cancel in the signed estimate. | None |
 | 2. Propagation | Complete. The response can spread into a fixed 19-site region while the larger sum cancels. | None |
-| 3. Memory | Partial. A periodic current sustains a dent. A finite ring carries current on two layers. | Establish persistent support on the localized history used for 4 and 5. |
-| 4. Energy excess | Partial. A separate aligned launch shows a 9–10% excess. The circulating ring undercounts at the first reading. | Show an excess against the actual local energy on the moving history. |
-| 5. Motion | Partial. The departing V1 pulse gives a net inward probe gain over a source-free control. Across the whole ring plane, circulation gives less inward transfer than a standing source through layer 4. | Show sustained extra inward response with an isolated, matched probe. |
+| 3. Memory | Complete through the first rebound. One compact launch carries repeated current. Both the residual response and renewed loading give positive signed regional sums. | A changed launch needs its own memory proof. |
+| 4. Energy excess | Both static conversions undercount at 2–4. With the full live χ response the weak rest conversion overcounts only at 3. A zero-current control can do this too. | An independently justified gravitational excess on a moving history remains open. |
+| 5. Motion | The rebound probe overlaps the source. The [separated probe](LeanDarkMatterDerivation/RowVerdict.lean) shows three inward readings, all identical to a standing control with equal ongoing energy. | Sustained excess over a matched source remains open. Separation alone is insufficient. |
 
-[Residual dent and material probe](RESIDUAL_PROBE.md) · [Combined theorem](LeanDarkMatterDerivation/WakeWitness.lean)
+[Residual dent and material probe](RESIDUAL_PROBE.md) · [Probe theorem](LeanDarkMatterDerivation/WakeWitness.lean)
 
-For identical probe launch data the V1 pulse leaves a lower χ magnitude at the vacated site. Probe phase charge on the dent side increases by between 0.000025259 and 0.000025261 relative to a source-free control. This includes the initial outward signal, all crossing bonds and live backreaction. Matched probes at release give the same net sign. The initial source quadrature is prepared for departure. Zero carrier amplitude at release does not imply zero carrier kinetic energy. The next question for this history is whether the gain persists after the initial response when the full source energy and any returning carrier are included. Keep the original regional cost test on the same history. The source-free control alone cannot demonstrate excess over ordinary gravity.
+For identical initial probes the central carrier amplitude vanishes at layer 2 and rebounds at 3. Probe phase charge on the dent side increases by between 0.000025259 and 0.000025261 relative to a source-free control. This includes the initial outward signal, all crossing bonds and live backreaction. Matched probes at release give the same net sign. The initial source quadrature is prepared for departure. The source-free control alone cannot demonstrate excess over ordinary gravity.
+
+**Decision after the joint tests.** Stop the rebound launch at the failed isolation check. Stop the separated rows at the exact equality with the alternating standing source. A longer interior window cannot break that equality. Preserve the [original comparison](REGIONAL_ENERGY.md) and the independent aligned 9–10% example. For a residual-only comparison use the [ordered checks](V2_CALIBRATION.md#remaining-route-to-a-positive-v2-witness) with equal present matter and different prior loading. No change to v40.5 is warranted by these results.
+
+[Circulating source and isolated probe](RING.md) · [Combined ring theorem](LeanDarkMatterDerivation/RingResult.lean)
 
 The four-site ring breaks the previous flat cancellation off axis. Source Ψ stays exactly zero on axis throughout the full history. Reversing the circulation leaves the axial measurement unchanged for all times. The [return proof](RING_RETURN.md) distinguishes the two preparations on layer 4 through the mixed area term. The [whole-plane proof](RING_PLANE.md) finds that the other bonds more than cancel the axial difference. The cumulative deficit is between 3.51 and 3.53 × 10⁻¹⁸. To establish a later excess on this history, the net inward differential across the complete cut must first make up this deficit. Account for possible off-axis carrier overlap and require the regional energy comparison on that same history. Keep the V1 decoder's calibration limits explicit.
 
@@ -66,7 +94,9 @@ These deductions use the unchanged [v40.5 action and recorded hashes](FOUNDATION
 
 The layer-3 clock reconstruction uses samples through layer 4. The middle row establishes a positive estimate. Comparing it with the energy at layer 3 on this one-site history remains open. The separate preparation in step 4 cannot supply that comparison.
 
-### 3 · Persistence — criterion proved, sustained loading in the nonaligned case
+### 3 · Finite collective memory through the first rebound
+
+[`stage_three`](LeanDarkMatterDerivation/StageThree.lean) uses one compact moving history with an identical initial probe in the source-free control. The net outward carrier current at layer 2 is positive. The same central bond carries outward current at 1 and 3. The signed estimate is positive at 2 and larger at 3. At 4 it remains positive even after separating the direct carrier increment from the remaining response. Both contributions are strictly positive across the complete cut. The [proof map](COLLECTIVE_MEMORY.md) gives the bounds and the limits of the decomposition. The earlier periodic and aligned calculations below are independent controls.
 
 [`drive`, `budget` and `sustained`](LeanDarkMatterDerivation/Budget2.lean) give a necessary and sufficient condition for the sum of estimates over N readings to be positive, assuming nonzero χ at the measured middle layers. Add the field loading, restoring and spatial orientation terms, subtract the temporal turning contribution and compare with the change in the summed first difference of the dent. The exact normalization is in `forcing`. All contributions follow from the free update. A positive total would allow individual negative readings.
 

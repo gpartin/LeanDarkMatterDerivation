@@ -147,6 +147,80 @@ run_cmd do
     "LeanDarkMatterDerivation.WakeSupport",
     "LeanDarkMatterDerivation.WakeValues",
     "LeanDarkMatterDerivation.WakeWitness",
+    "LeanDarkMatterDerivation.ExteriorCheck",
+    "LeanDarkMatterDerivation.MemoryBoundary",
+    "LeanDarkMatterDerivation.MemoryChecks",
+    "LeanDarkMatterDerivation.MemoryCut",
+    "LeanDarkMatterDerivation.MemoryFlow",
+    "LeanDarkMatterDerivation.MemoryLedger",
+    "LeanDarkMatterDerivation.MemoryLocal",
+    "LeanDarkMatterDerivation.MemoryRegion",
+    "LeanDarkMatterDerivation.Rebound",
+    "LeanDarkMatterDerivation.ReturnShare",
+    "LeanDarkMatterDerivation.StageThree",
+    "LeanDarkMatterDerivation.CostData",
+    "LeanDarkMatterDerivation.CostFields",
+    "LeanDarkMatterDerivation.CostIdentity",
+    "LeanDarkMatterDerivation.CostLast",
+    "LeanDarkMatterDerivation.CostScale",
+    "LeanDarkMatterDerivation.MaterialClock",
+    "LeanDarkMatterDerivation.Observation",
+    "LeanDarkMatterDerivation.ReportBound",
+    "LeanDarkMatterDerivation.StageFour",
+    "LeanDarkMatterDerivation.LiveScale",
+    "LeanDarkMatterDerivation.LiveBounds",
+    "LeanDarkMatterDerivation.FlatReference",
+    "LeanDarkMatterDerivation.SpatialScale",
+    "LeanDarkMatterDerivation.Ambiguity",
+    "LeanDarkMatterDerivation.LiveResult",
+    "LeanDarkMatterDerivation.TimeRecord",
+    "LeanDarkMatterDerivation.CalibrationVerdict",
+    "LeanDarkMatterDerivation.RowGeometry",
+    "LeanDarkMatterDerivation.RowLaw",
+    "LeanDarkMatterDerivation.RowCone",
+    "LeanDarkMatterDerivation.RowLaunch",
+    "LeanDarkMatterDerivation.RowArithmetic",
+    "LeanDarkMatterDerivation.RowEncode",
+    "LeanDarkMatterDerivation.RowBounds",
+    "LeanDarkMatterDerivation.RowMeter",
+    "LeanDarkMatterDerivation.RowScale",
+    "LeanDarkMatterDerivation.RowResult",
+    "LeanDarkMatterDerivation.RowCost",
+    "LeanDarkMatterDerivation.RowMatch",
+    "LeanDarkMatterDerivation.RowVerdict",
+    "LeanDarkMatterDerivation.RecoveryLaw",
+    "LeanDarkMatterDerivation.RecoveryBulk",
+    "LeanDarkMatterDerivation.RecoveryFront",
+    "LeanDarkMatterDerivation.RecoverySmall",
+    "LeanDarkMatterDerivation.RecoveryWide",
+    "LeanDarkMatterDerivation.RecoveryTime",
+    "LeanDarkMatterDerivation.RecoveryRate",
+    "LeanDarkMatterDerivation.RecoveryResult",
+    "LeanDarkMatterDerivation.RecoveryExterior",
+    "LeanDarkMatterDerivation.ReloadLaw",
+    "LeanDarkMatterDerivation.ReloadEncode",
+    "LeanDarkMatterDerivation.ReloadCheck",
+    "LeanDarkMatterDerivation.ReloadRead",
+    "LeanDarkMatterDerivation.ReloadProfile",
+    "LeanDarkMatterDerivation.ReloadBounds",
+    "LeanDarkMatterDerivation.ReloadGradient",
+    "LeanDarkMatterDerivation.ReloadOutside",
+    "LeanDarkMatterDerivation.ReloadMeter",
+    "LeanDarkMatterDerivation.ReloadFlow",
+    "LeanDarkMatterDerivation.ReloadEnergy",
+    "LeanDarkMatterDerivation.ReloadSpatial",
+    "LeanDarkMatterDerivation.ReloadRelease",
+    "LeanDarkMatterDerivation.ReloadVerdict",
+    "LeanDarkMatterDerivation.DynamicClock",
+    "LeanDarkMatterDerivation.DynamicLedger",
+    "LeanDarkMatterDerivation.DynamicFinite",
+    "LeanDarkMatterDerivation.DynamicPersistence",
+    "LeanDarkMatterDerivation.DynamicPulse",
+    "LeanDarkMatterDerivation.DynamicTest",
+    "LeanDarkMatterDerivation.DynamicCompare",
+    "LeanDarkMatterDerivation.DynamicObserver",
+    "LeanDarkMatterDerivation.DynamicVerdict",
+    "LeanDarkMatterDerivation.WakeFields",
     "LeanDarkMatterDerivation.Witness"]
   let env ← getEnv
   for m in expected do
@@ -399,3 +473,176 @@ run_cmd do
 #print axioms Dent.WakeTest.history_departure
 #print axioms Dent.WakeTest.release_pair
 #print axioms Dent.WakeTest.witness
+#print axioms Dent.WakeTest.Memory.rebound
+#print axioms Dent.WakeTest.Memory.return_load
+#print axioms Dent.WakeTest.Memory.finite_launch
+#print axioms Dent.WakeTest.Memory.net_out
+#print axioms Dent.WakeTest.Memory.renewed
+#print axioms Dent.WakeTest.Memory.components
+#print axioms Dent.WakeTest.Memory.survives
+#print axioms Dent.WakeTest.Memory.regional
+#print axioms Dent.WakeTest.Memory.separate
+#print axioms Dent.WakeTest.Memory.stage_three
+#print axioms Dent.WakeTest.Budget.interference
+#print axioms Dent.WakeTest.Budget.recover
+#print axioms Dent.WakeTest.Budget.read_eq
+#print axioms Dent.WakeTest.Budget.report_eq
+#print axioms Dent.WakeTest.Budget.calibration_mismatch
+#print axioms Dent.WakeTest.Budget.encode5
+#print axioms Dent.WakeTest.Budget.transverse
+#print axioms Dent.WakeTest.Budget.total
+#print axioms Dent.WakeTest.Budget.report_interval
+#print axioms Dent.WakeTest.Budget.exact2
+#print axioms Dent.WakeTest.Budget.exact3
+#print axioms Dent.WakeTest.Budget.exact4
+#print axioms Dent.WakeTest.Budget.reading2
+#print axioms Dent.WakeTest.Budget.reading3
+#print axioms Dent.WakeTest.Budget.reading4
+#print axioms Dent.WakeTest.Budget.stage_four
+#print axioms Dent.WakeTest.Budget.no_excess
+#print axioms Dent.WakeTest.Scale.live
+#print axioms Dent.WakeTest.Scale.live_history
+#print axioms Dent.WakeTest.Scale.reference_free
+#print axioms Dent.WakeTest.Scale.zero_reference
+#print axioms Dent.WakeTest.Scale.mode
+#print axioms Dent.WakeTest.Scale.energy_ref
+#print axioms Dent.WakeTest.Scale.weak
+#print axioms Dent.WakeTest.Scale.spring
+#print axioms Dent.WakeTest.Scale.static_factor
+#print axioms Dent.WakeTest.Scale.from_records
+#print axioms Dent.WakeTest.Scale.comparison
+#print axioms Dent.WakeTest.Scale.no_scalar
+#print axioms Dent.WakeTest.Scale.twin_free
+#print axioms Dent.WakeTest.Scale.no_stream
+#print axioms Dent.WakeTest.Scale.indistinguishable
+#print axioms Dent.WakeTest.Scale.exact_trace
+#print axioms Dent.WakeTest.Scale.measured
+#print axioms Dent.WakeTest.Scale.flip
+#print axioms Dent.WakeTest.Scale.overlap
+#print axioms Dent.WakeTest.Scale.motion
+#print axioms Dent.WakeTest.Scale.kinetic_ok
+#print axioms Dent.WakeTest.Scale.area_ok
+#print axioms Dent.WakeTest.Scale.audit_energy
+#print axioms Dent.WakeTest.Scale.direct_term
+#print axioms Dent.WakeTest.Scale.material_peak
+#print axioms Dent.WakeTest.Scale.no_joint_reading
+#print axioms Dent.WakeTest.Scale.no_sustained_excess
+#print axioms Dent.WakeTest.Scale.verdict
+#print axioms Dent.Rows.lap_wave
+#print axioms Dent.Rows.lap_sheet
+#print axioms Dent.Rows.force
+#print axioms Dent.Rows.reduced
+#print axioms Dent.Rows.law
+#print axioms Dent.Rows.core
+#print axioms Dent.Rows.separate
+#print axioms Dent.Rows.common
+#print axioms Dent.Rows.same_cut
+#print axioms Dent.Rows.same_energy
+#print axioms Dent.Rows.same_charge
+#print axioms Dent.Rows.current
+#print axioms Dent.Rows.certificate
+#print axioms Dent.Rows.signal
+#print axioms Dent.Rows.step_three
+#print axioms Dent.Rows.step_four
+#print axioms Dent.Rows.step_five
+#print axioms Dent.Rows.margins
+#print axioms Dent.Rows.cut
+#print axioms Dent.Rows.all_totals
+#print axioms Dent.Rows.scaled
+#print axioms Dent.Rows.delay
+#print axioms Dent.Rows.bracket
+#print axioms Dent.Rows.mismatch
+#print axioms Dent.Rows.ongoing
+#print axioms Dent.Rows.source_flow
+#print axioms Dent.Rows.isolated
+#print axioms Dent.Rows.axis_clear
+#print axioms Dent.Rows.early
+#print axioms Dent.Rows.cumulative
+#print axioms Dent.Rows.verdict
+#print axioms Dent.Rows.observation
+#print axioms Dent.Rows.matched_window
+#print axioms Dent.Recovery.reduction
+#print axioms Dent.Recovery.history_eq
+#print axioms Dent.Recovery.free
+#print axioms Dent.Recovery.clock_eq
+#print axioms Dent.Recovery.cone
+#print axioms Dent.Recovery.estimates
+#print axioms Dent.Recovery.first_signal
+#print axioms Dent.Recovery.sharp
+#print axioms Dent.Recovery.single
+#print axioms Dent.Recovery.early
+#print axioms Dent.Recovery.eventual
+#print axioms Dent.Recovery.bounds
+#print axioms Dent.Recovery.saturation
+#print axioms Dent.Recovery.ceiling
+#print axioms Dent.Recovery.band
+#print axioms Dent.Recovery.window
+#print axioms Dent.Recovery.one_unit
+#print axioms Dent.Recovery.tenth_unit
+#print axioms Dent.Recovery.unique
+#print axioms Dent.Recovery.verdict
+#print axioms Dent.Recovery.equal_neighbors
+#print axioms Dent.Recovery.domain
+#print axioms Dent.Recovery.unaffected
+#print axioms Dent.Recovery.external_half
+#print axioms Dent.Reload.focus
+#print axioms Dent.Reload.released
+#print axioms Dent.Reload.restored
+#print axioms Dent.Reload.original
+#print axioms Dent.Reload.shift
+#print axioms Dent.Reload.link
+#print axioms Dent.Reload.isolated
+#print axioms Dent.Reload.table_ok
+#print axioms Dent.Reload.point_ok
+#print axioms Dent.Reload.flows
+#print axioms Dent.Reload.same_material
+#print axioms Dent.Reload.conversion
+#print axioms Dent.Reload.observe
+#print axioms Dent.Reload.signed_boundary
+#print axioms Dent.Reload.memory
+#print axioms Dent.Reload.exterior
+#print axioms Dent.Reload.carrier_free_at_return
+#print axioms Dent.Reload.outside
+#print axioms Dent.Reload.repeat_load
+#print axioms Dent.Reload.reload
+#print axioms Dent.Reload.deepens
+#print axioms Dent.Reload.signs
+#print axioms Dent.Reload.net
+#print axioms Dent.Reload.lowerEnergy
+#print axioms Dent.Reload.enough
+#print axioms Dent.Reload.split
+#print axioms Dent.Reload.undercount
+#print axioms Dent.Reload.actual_cost
+#print axioms Dent.Reload.clock_history
+#print axioms Dent.Reload.continuous
+#print axioms Dent.Reload.not_calibrated
+#print axioms Dent.Reload.no_joint
+#print axioms Dent.Reload.verdict
+#print axioms Dent.Dynamic.readout
+#print axioms Dent.Dynamic.clocks
+#print axioms Dent.Dynamic.endpoint_identity
+#print axioms Dent.Dynamic.paid
+#print axioms Dent.Dynamic.space
+#print axioms Dent.Dynamic.local_balance
+#print axioms Dent.Dynamic.zero_edge
+#print axioms Dent.Dynamic.support
+#print axioms Dent.Dynamic.instant
+#print axioms Dent.Dynamic.window
+#print axioms Dent.Dynamic.criterion
+#print axioms Dent.Dynamic.no_cycle_surplus
+#print axioms Dent.Dynamic.drops
+#print axioms Dent.Dynamic.speed
+#print axioms Dent.Dynamic.no_floor
+#print axioms Dent.Dynamic.exact_gap
+#print axioms Dent.Dynamic.all_sites
+#print axioms Dent.Dynamic.opposite
+#print axioms Dent.Dynamic.bound
+#print axioms Dent.Dynamic.limits
+#print axioms Dent.Dynamic.under
+#print axioms Dent.Dynamic.reconstruct
+#print axioms Dent.Dynamic.audit
+#print axioms Dent.Dynamic.detector
+#print axioms Dent.Dynamic.measured
+#print axioms Dent.Dynamic.material
+#print axioms Dent.Dynamic.shortfall
+#print axioms Dent.Dynamic.verdict
