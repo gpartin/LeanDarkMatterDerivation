@@ -86,10 +86,27 @@ clock(b) = sqrt(2 − Re(a/b) − Re(c/b) − h² B)
          = h ‖χ(b)‖ = ‖χ(b)‖/19
 ```
 
-The last equality uses the prepared timestep h = 1/19. The theorem `scalar_read` requires no reference population or absolute phase. In the prepared family, `scalar_estimate` agrees with the ratio report for every real phase parameter q and every s ≥ 0. The opposite error signs still require the two selected preparations and sufficiently small positive s. The squared increments carry information that intensity alone would discard. Apply it to layers 0–2 and 1–3. The observer can report on layer 3, after the final increment is available. The measured clock values refer to layers 1 and 2. Their ratio is dimensionless.
+The last equality uses the prepared timestep h = 1/19. The theorem `scalar_read` requires no reference population or absolute phase. In the prepared family, `scalar_estimate` agrees with the ratio report for every real phase parameter q and every s ≥ 0. The original opposite signs are exhibited at q = 5 and q = −5 for sufficiently small positive s. The squared increments carry information that intensity alone would discard. Apply it to layers 0–2 and 1–3. The observer can report on layer 3, after the final increment is available. The measured clock values refer to layers 1 and 2. Their ratio is dimensionless.
 
 At the loaded site, the layer-1 reference equals every layer-2 neighbor clock. Thus the estimate there is 48 D times one minus the ratio of the second reading to the first. The factor comes from 12 D times the normalized weight sum 24/6. A site can identify the event by a fall in Ψ intensity from layer 1 to 2 within this window. The general spatial inverse still needs neighbor data.
 
 An alternative uses the three complex ratios a/b, b/c, d/c from four samples. It assumes the layer-2 intensity is the known reference population, proved by `second_population`. A common nonzero gain and phase cancel. The two reports agree exactly. The proved error neighborhood applies to complex samples in this ratio method. It does not cover independently noisy kinetic readings, unknown window shifts, or calibration drift.
 
 The gravity clock measures a normalized magnitude. A positive signed area between consecutive Ψ samples ensures a running reference. It does not equate that area's angular speed with the inferred magnitude. The gravity library's `common_chi_phase_step` illustrates why this distinction matters.
+
+## Launch and timing sensitivity
+
+[ClockTolerance](LeanDarkMatterDerivation/ClockTolerance.lean) compares the four-sample report with the change in actual native energy at the same site and on the same history. For fixed launch parameter q let m(q) be the derivative of that energy with respect to launch strength s at zero. Let I denote the clock estimate’s derivative. Lean proves
+
+```text
+K = (m(-5) - m(5)) / 10 > 0
+m(q) = m(0) - K q
+q* = (m(0) - I) / K,     3 < q* < 5
+slope of report minus energy change = K (q - q*)
+```
+
+These constants come from the existing analytic derivatives. The difference between opposite launches enters through the kinetic term. The report overestimates the change for fixed q above q* and underestimates it below q*, for sufficiently small positive s. At q* the first derivative is inconclusive.
+
+If the two inferred periods have fractional errors u and v, the change in the report R is exactly (48 D − R)(v − u)/(1 + v). Common errors cancel. The sign above is preserved when both absolute errors are at most |K (q − q*)| s / (384 D) for sufficiently small positive s at fixed q ≠ q*. `Timing.opposite` gives a shared positive coefficient for the original two launches. This guarantees the sign of the bias. The stronger factor-of-two margin in the ideal example has a separate noise hypothesis.
+
+The perturbation acts on the measured periods after clock reconstruction. Raw sample jitter, a shifted acquisition window, independent kinetic-meter errors, other layers and far-field attraction have separate requirements.
