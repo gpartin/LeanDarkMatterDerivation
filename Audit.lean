@@ -20,6 +20,7 @@ run_cmd do
     "LeanDarkMatterDerivation.Bend",
     "LeanDarkMatterDerivation.Budget",
     "LeanDarkMatterDerivation.Clearance",
+    "LeanDarkMatterDerivation.ClockTolerance",
     "LeanDarkMatterDerivation.Coefficients",
     "LeanDarkMatterDerivation.Columns",
     "LeanDarkMatterDerivation.Departure",
@@ -314,6 +315,13 @@ run_cmd do
 #print axioms Dent.Inference.stable_window
 #print axioms Dent.Inference.material_window
 #print axioms Dent.Inference.material_clock_inference
+#print axioms Dent.Inference.Timing.crossing
+#print axioms Dent.Inference.Timing.gap_rate
+#print axioms Dent.Inference.Timing.common
+#print axioms Dent.Inference.Timing.timing_bound
+#print axioms Dent.Inference.Timing.active
+#print axioms Dent.Inference.Timing.robust_bias
+#print axioms Dent.Inference.Timing.opposite
 #print axioms Dent.Inference.scalar_read
 #print axioms Dent.Inference.scalar_history
 #print axioms Dent.Inference.scalar_estimate
