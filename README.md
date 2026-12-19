@@ -1,5 +1,7 @@
 # C19 clock inference and finite-region bounds
 
+[Explore the research](https://emergentphysicslab.com/blog/dark-matter-part-2-can-a-whole-clock-map-overcount-energy) · [Support the lab monthly](https://emergentphysicslab.com/sponsor)
+
 **Paper 45 v40.5 / FlatV37 · V1 and V2**
 
 Can prior Ψ activity make a residual χ dent look like more gravitating matter than the present source accounts for?
