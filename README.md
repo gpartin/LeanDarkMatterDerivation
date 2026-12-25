@@ -1,5 +1,7 @@
 # C19 clock inference and finite-region bounds
 
+**Research paper:** [read the preprint](papers/LeanDarkMatterDerivation.pdf) ([citation and manuscript license](papers/README.md)) | [Zenodo DOI 10.5281/zenodo.25642131](https://doi.org/10.5281/zenodo.25642131).
+
 [Explore the research](https://emergentphysicslab.com/blog/dark-matter-part-2-can-a-whole-clock-map-overcount-energy) · [Support the lab monthly](https://emergentphysicslab.com/sponsor)
 
 **Paper 45 v40.5 / FlatV37 · V1 and V2**

@@ -1,0 +1,104 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\emergencystretch=3em
+\author{Greg D. Partin\\Emergent Physics Lab\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID: 0009-0004-0327-6528}}
+\date{December 25, 2026}
+\title{Material clock reconstruction and opposite inference errors on a C19 lattice}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three material intensities and two coherent sum intensities recover the radial source on a transverse evolving C19 history. Exact signed accounting exposes local and regional errors relative to independent native energy. Equal inferred sources admit opposite regional errors, and a complete compact-history signed error cannot remain uniformly positive forever. A separate compact history gives a transient static estimate between 49,034 and 49,035 times positive regional forward energy. This is an inference result, not a demonstrated dark-matter halo.
+\end{abstract}
+\section{Native lattice model}
+The fixed v40.5 (FlatV37/V3.7) model carries two complex three-vectors $\Psi_i,\chi_i$ per cubic site. Set $\chi_0=\kappa=19$, $B=1$, $\rho_q=q^\dagger q$, $S_i=\rho_{\Psi_i}+\rho_{\chi_i}$ and $W_i=\chi_i\times\Psi_i$. The bilinear cross product is extended over $\mathbb C$. With six face offsets of weight 2 and twelve edge offsets of weight 1, define
+\[
+(Df)_i=\sum_{n\in N_{19}}w_n(f_i-f_{i+n}),\quad G_i=(DW)_i,\quad H_i=(D\chi)_i.
+\]
+Both bond orientations are counted. The action is $L=T-U$, where
+\begin{align*}
+T&=\tfrac12\sum_i(\|\dot\Psi_i\|^2+\|\dot\chi_i\|^2),\\
+U&=\sum_i\left[\frac{(\rho_{\chi_i}-361)^6}{4\cdot19^8}
++\tfrac12\rho_{\chi_i}\rho_{\Psi_i}+\tfrac14\rho_{\Psi_i}^2\right]\\
+&\quad+\sum_{i,n} w_n\left[\frac{\|W_{i+n}-W_i\|^2}{722}+\frac{\|\chi_{i+n}-\chi_i\|^2}{2}\right].
+\end{align*}
+Its local equations, written in lattice units, are
+\begin{align}
+\ddot\Psi_i&=-S_i\Psi_i-\frac{2}{361}(G_i\times\overline\chi_i),\\
+\ddot\chi_i&=-\left[\rho_{\Psi_i}+\frac{3(\rho_{\chi_i}-361)^5}{19^8}\right]\chi_i
+-\frac{2}{361}(\overline\Psi_i\times G_i)-2H_i.
+\end{align}
+The overbar is componentwise conjugation. The discrete dynamics used below are the synchronous centered rule
+\begin{equation}
+q_i^{m+1}=2q_i^m-q_i^{m-1}+h^2a_i(q^m),\quad q=(\Psi,\chi).
+\end{equation}
+For an infinite lattice only the incident local variation is needed, avoiding any assumption of finite total background energy. Discrete readouts are specified separately from continuous-time Hamiltonian conservation.
+\section{Coherent material records and the energy ledger}
+In the transverse sector let $p,u$ be two matter amplitudes and $c$ the live axial regulator component. For three successive matter vector samples $x,y,z$ with $h=1/19$, write
+\begin{align*}
+P(y)&=\|y\|^2,\quad E(x,y)=\tfrac12(\|x+y\|^2-P(x)-P(y)),\\
+Q&=\frac{2P(y)-E(x,y)-E(y,z)}{h^2}-P(y)^2 .
+\end{align*}
+The five measured intensities determine $Q$ by the actual matter update, without a hidden regulator sample. The regulator equation identifies the same quantity with
+\[
+-\operatorname{Re}\left\{\bar c\left[
+\frac{c_{+}-2c+c_{-}}{h^2}+\frac{3(|c|^2-361)^5c}{19^8}+2Dc
+\right]\right\}.
+\]
+This is a radial source readout. It need not be a static energy estimate. Theorem \texttt{Dent.Dynamic.clocks} formalizes reconstruction. With both initial regulator layers uniform at 19, the theorem \texttt{Dent.Dynamic.audit} additionally reconstructs the forward all-field site energy from material intensities, spatial coherent quadratures and temporal beats. Access to these coherent records is stipulated, not a constructed instrument.
+
+Define $F(x,y)=[P(y)-E(x,y)]/(2h^2)$, $B=D(|cp|^2+|cu|^2)/722$ and
+\[
+R=\frac{|c_+-c|^2}{2h^2}+\frac{(|c|^2-361)^6}{4\cdot19^8}
++\sum_j\frac{w_{ij}|c_i-c_j|^2}{2}+\frac{3P(y)^2}{4}\ge0.
+\]
+Let $H$ be the complete forward-interval site energy including both kinetic terms and the full directed area and spring contributions. The exact theorem \texttt{Dent.Dynamic.local\_balance} gives
+\[
+Q-H=F(x,y)-F(y,z)+B-R.
+\]
+Thus inference error includes temporal endpoint and boundary transfer, minus nonnegative costs, without assuming exact numerical energy conservation. In a box of radius at least $k+N+1$ containing the influence region of initial radius $k$ through an $N$-reading window, transfer cancels across internal reversed bonds and vanishes at the quiet rim. Therefore the cumulative error is positive exactly when the summed temporal endpoint drop is greater than the total cost (theorem \texttt{Dent.Dynamic.criterion}).
+
+\section{Opposite errors and the no-floor theorem}
+An exact matched pair starts with flat axial regulator on both layers and unit matter at the center of the current layer. Choose the older matter sample by inverting the centered rule so the next amplitude is $t$ times the pulse. In every origin-centered box of half-width at least one the reading sums to $409$ in both histories. But the signed error is
+\[
+\sum_i(Q_i-H_i)=\frac{409}{2}-\frac{361}{2}(t-1)^2
+-\frac{409^2}{2\cdot361^2}-\frac14.
+\]
+For $t=0$ it is approximately $+23.108$ and for $t=-1$ approximately $-518.392$. Hence identical source readings do not determine even the sign of total energy error (theorem \texttt{Dent.Dynamic.opposite}). An aligned-history family separately gives a reconstructed local estimate exceeding twice one energy increment and underestimating another; release central and neighbor-shell inferred contributions cancel exactly, and compact perturbations have zero extra inverse-distance far-field coefficient at any fixed finite layer. The timing robustness extension proves opposite errors at sufficiently small positive scale for paired preparations when each of four fractional period errors is bounded by a fixed positive multiple of launch scale (\texttt{Dent.Inference.Timing.opposite}).
+
+For compact transverse data, use an expanding region that covers the entire influence region. Write $F_m$ for the summed endpoint term and $P_m\ge0$ for total matter intensity. Then
+\[
+\sum_i(Q_i^m-H_i^m)\le F_m-F_{m+1},\qquad
+P_{m+1}-P_m\le4h^2F_m .
+\]
+If error stayed above any fixed positive threshold from any proposed layer onward, $F_m$ would eventually be bounded above by a negative constant; the second inequality would force $P_m<0$ at a later layer. The machine-checked result \texttt{Dent.Dynamic.no\_floor} rules this out. It does not assert convergence of error to zero, exclude all finite positive episodes, or rule out localized bias compensated elsewhere.
+
+\section{A transient static overestimate}
+A separate compact launch begins with both regulator layers exactly 19 axially and matter layers supported within the radius-40 cube. After free evolution, sum the static estimate $S=38\sum_{i\in V}D(19-\|\chi\|)_i$ on the center and all 18 neighbors, including outward bond allocations. The forward regional energy $E_V$ includes all native terms and the interval from layers 37 to 38; subtract the matching unilluminated control. Exact squared-amplitude coefficients from the centered rule and finite integer comparisons establish the strict inequalities; continuity transfers them to sufficiently small positive launch amplitudes. At layer 37, theorem \texttt{Dent.Transient.compact\_bias} proves
+\[
+0<E_V,\qquad 49034E_V<S<49035E_V .
+\]
+The estimate is negative at layers 35 and 36. The absolute signals both vanish as the launch amplitude vanishes. Layer 37 is selected from a sign window, not predicted from a galaxy observation. The ratio is meaningful for this prescribed static conversion on a time-dependent history, and is not a lower bound on measurable signal strength.
+
+\section{Reproducibility and scope}
+The accepted source is \url{https://github.com/gpartin/LeanDarkMatterDerivation/tree/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce}. See \texttt{FOUNDATIONS.md}, \texttt{DYNAMIC\_INFERENCE.md}, \texttt{V3/SURPLUS.md} and \texttt{V3/REUSE.md} for equations and verification. The independent V1/V2 verifier is \texttt{python verify.py} using the pinned Lean toolchain and Lake dependencies; V3 uses its separate verification command and pinned lensing research checkpoint. The LeanPool card \texttt{c19-clock-bias}, entry \texttt{LeanPool.C19ClockBias}, contains merged PRs \href{https://github.com/LeanPool/lean-pool/pull/1404}{1404}, \href{https://github.com/LeanPool/lean-pool/pull/1414}{1414}, \href{https://github.com/LeanPool/lean-pool/pull/1422}{1422}, and \href{https://github.com/LeanPool/lean-pool/pull/1443}{1443}. The V2 review includes changes by Vasily Ilin. The merged latest card update is \nolinkurl{bb5157f0f70bf326aa913a00310efc2ad77979ad}.
+
+These theorems test a clock-inference method, not an observational measurement of dark matter. A persistent same-history acceleration, physically calibrated energy inversion, outgoing optical angle, and galaxy-scale halo interpretation remain open. The separate optical experiments cannot be combined with these signs as one physical event.
+\section*{Research and artifact provenance}
+G. D. Partin directed the research and selected the underlying framework. AI assistants produced most of the Lean proofs and the LeanPool port, and assisted with preparing this manuscript. This is a report of the formal results and their stated assumptions, not a report of physical measurements or independent empirical validation. LeanPool verification establishes the cited mathematical statements, not the empirical validity of the proposed lattice model.
+This manuscript is licensed under \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{CC BY-NC-ND 4.0}; the separate Lean proof artifacts retain their own licenses.
+\begin{thebibliography}{9}
+\bibitem{core} G. D. Partin, \emph{C19Core: native variational dynamics and shared lattice results}, \url{https://github.com/gpartin/C19Core}.
+\bibitem{gravity} G. D. Partin, \emph{LeanGravityDerivation}, \url{https://github.com/gpartin/LeanGravityDerivation}.
+\bibitem{lean} L. de Moura and S. Ullrich, \emph{The Lean 4 Theorem Prover and Programming Language}, CADE-28 (2021), pp. 625--635, \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean Mathematical Library}, CPP (2020), \url{https://doi.org/10.1145/3372885.3373824}.
+\bibitem{artifact} G. D. Partin, \emph{LeanDarkMatterDerivation}, public Lean artifact, \url{https://github.com/gpartin/LeanDarkMatterDerivation}.
+\bibitem{pool} LeanPool, C19 formalization, merged pull request(s) 1404, 1414, 1422, 1443, \url{https://github.com/LeanPool/lean-pool}.
+\end{thebibliography}
+\end{document}
