@@ -1,6 +1,6 @@
 # Research paper
 
-Greg D. Partin (2026). *Material clock reconstruction and opposite inference errors on a C19 lattice*. Version 1.0.0 preprint.
+Greg D. Partin (2026). *Material clock reconstruction and opposite inference errors on a C19 lattice*. Version 1.0 preprint.
 
 - [Read the paper (PDF)](LeanDarkMatterDerivation.pdf)
 - [Editable LaTeX source](LeanDarkMatterDerivation.tex)
