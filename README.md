@@ -22,7 +22,7 @@ The [three delayed probes](V3/DELAYS.md) reuse the three-axis departure proof. T
 
 The [central residual example](V3/CENTER.md) starts with flat axial χ. A different compact Ψ preparation gives a deeper centre than all 26 neighbours at layers 35, 36 and 37. In three separate trials the first-contact readings and final increments are inward. The axial contribution dominates the direct local Ψ term.
 
-V3 has a [separate verification command and dependency map](V3/REUSE.md). It requires the lensing research checkpoint. The V1/V2 build below remains independent of it.
+V3 has a [separate verification command and dependency map](V3/REUSE.md). It requires the lensing research checkpoint. The V1/V2 build below remains independent of it. V3 remains a separate historical replay against its exact original Dark Matter and Lensing checkpoints and the associated Lean 4.36 toolchain. It is not included in the active Lean 4.37 V1/V2 verification.
 
 ## V2 · Transverse histories
 
