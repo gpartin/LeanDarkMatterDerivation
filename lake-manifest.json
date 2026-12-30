@@ -5,8 +5,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanGravityDerivation.git",
-      "rev": "0d753446f6f811b0218434682cffff8fbd679a7a",
-      "inputRev": "0d753446f6f811b0218434682cffff8fbd679a7a",
+      "rev": "bb55140f90c46d650bcb009d0a22b9cfbfe88d8e",
+      "inputRev": "bb55140f90c46d650bcb009d0a22b9cfbfe88d8e",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -17,8 +17,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "6e13055f085dd4d867eaabdab9ec70e44fb68b7c",
-      "inputRev": "6e13055f085dd4d867eaabdab9ec70e44fb68b7c",
+      "rev": "0604380407f4bf6806e378802ae226bcc0826383",
+      "inputRev": "0604380407f4bf6806e378802ae226bcc0826383",
       "subDir": null,
       "scope": "",
       "inherited": false,
