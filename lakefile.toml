@@ -3,6 +3,7 @@ defaultTargets = ["LeanDarkMatterDerivation"]
 
 [[lean_lib]]
 name = "LeanDarkMatterDerivation"
+allowNonModules = true
 
 [[require]]
 name = "C19Core"
